@@ -172,30 +172,6 @@ export const moreProjects = [
     img: "/assets/thumb-itunes-etl.jpg",
     links: [{ label: "Code", href: "https://github.com/palmert974/itunes-etl-pipeline" }],
   },
-  {
-    title: "TuneTracker",
-    tag: "Front-end",
-    color: "pink",
-    text: "Music library tracker with add, favorite, filter and delete.",
-    stack: "React, Vite",
-    img: "/assets/cover-tunetracker.jpg",
-    links: [
-      { label: "Live", href: "https://tunetracker-one.vercel.app" },
-      { label: "Code", href: "https://github.com/palmert974/TuneTracker" },
-    ],
-  },
-  {
-    title: "BandSite",
-    tag: "Front-end",
-    color: "pink",
-    text: "Responsive multi-page site built from a design comp, with a live comment form.",
-    stack: "HTML, SCSS, JavaScript",
-    img: "/assets/cover-bandsite.jpg",
-    links: [
-      { label: "Live", href: "https://bandsite-black.vercel.app/index-bootstrap.html" },
-      { label: "Code", href: "https://github.com/palmert974/bandsite" },
-    ],
-  },
 ];
 
 export const aaa = {
@@ -211,7 +187,7 @@ export const aaa = {
     ["Duplicate-save guard", "Angular guard plus a Web API conflict response, then removed duplicate rows and added unique indexes."],
     ["Reconciliation pipeline", "SSIS packages and stored procedures that run every 30 minutes, with error handling and alert emails."],
     ["Overbooking guard", "Stopped agents from selling full group-trip options on the booking form (C#, ASP.NET WebForms)."],
-    ["Releases and security", "Ship through change requests with rollback scripts; triage Snyk vulnerability findings."],
+    ["Releases and security", "Ship through change requests with rollback scripts; triage vulnerability scan findings."],
   ],
 };
 
@@ -262,7 +238,7 @@ export const stack = [
   ["Data and ETL", ["SQL Server", "T-SQL", "Stored procedures", "SSIS", "Python", "pandas", "Excel", "Data reconciliation", "Query tuning"]],
   ["Reporting", ["Tableau Desktop", "Tableau Cloud", "Excel", "SharePoint", "draw.io diagrams"]],
   ["Testing and QA", ["Jasmine / Karma", "Rolled-back SQL test scripts", "UAT", "Regression testing", "Swagger"]],
-  ["DevOps and security", ["Git", "GitHub pull requests", "Change requests (BMC Helix)", "Control-M", "IIS", "Snyk", "Nexus", "CyberArk", "Splunk"]],
+  ["DevOps and security", ["Git", "GitHub pull requests", "Change requests", "Job scheduling", "IIS", "Vulnerability scanning", "Secure package management", "Privileged access", "Log monitoring"]],
   ["Cloud and AI", ["AWS", "Amazon Bedrock", "Vercel", "GitHub Copilot", "Claude Code"]],
   ["Work tools", ["Jira", "Confluence", "ServiceNow", "Salesforce", "Sabre", "Visual Studio 2022", "VS Code", "SSMS"]],
 ];
@@ -282,10 +258,4 @@ export const recognition = [
   "Hackathon winner, Sonic Wave",
   "Dean's List, Northeastern University",
   "AWS IT and Google UX Design certificates",
-];
-
-export const references = [
-  ["Kiesha Tave", "Mentor, AAA Auto Club Enterprises"],
-  ["Nikolai Kisil", "Teammate, AAA Travel IT"],
-  ["DeVon Cosby", "Scrum Master, AAA Travel IT"],
 ];

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { contact, references, resume } from "../../data/content.js";
+import { contact, resume } from "../../data/content.js";
 import "./Contact.scss";
 
 export default function Contact() {
@@ -42,14 +42,7 @@ export default function Contact() {
           </a>
 
           <h3 className="contact__subtitle">References</h3>
-          <ul className="contact__refs">
-            {references.map(([name, role]) => (
-              <li key={name}>
-                <strong>{name}</strong> <span>{role}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="contact__muted">Contact details on request.</p>
+          <p className="contact__muted">Available on request from my AAA mentor, teammate and Scrum Master.</p>
         </div>
 
         <form className="contact__form" onSubmit={submit}>

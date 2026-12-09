@@ -6,7 +6,7 @@ export default function MoreProjects() {
     <section className="section more" aria-labelledby="more-title">
       <div className="container">
         <h2 className="section__title" id="more-title">More projects</h2>
-        <p className="section__intro">Smaller builds from bootcamp, a hackathon and practice, each with code you can read.</p>
+        <p className="section__intro">Smaller builds from a hackathon, back-end practice and data work, each with code you can read.</p>
         <ul className="more__list">
           {moreProjects.map((p) => (
             <li className="more__item" key={p.title}>

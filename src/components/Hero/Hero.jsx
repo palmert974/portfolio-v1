@@ -17,12 +17,11 @@ export default function Hero() {
             people's work. It made me the person on the team who tests the edge cases.
           </p>
           <p className="hero__lead">
-            I'm looking for my next role as a front-end or full-stack developer, and I'm open to data and QA
-            engineering roles too.
+            I'm looking for my next role as a front-end or full-stack developer.
           </p>
           <p className="hero__stack-label">Core stack</p>
           <ul className="hero__stack">
-            {["React", "Angular", "TypeScript", "C# / .NET", "SQL Server", "SSIS", "Python", "Tableau"].map((t) => (
+            {["React", "Angular", "TypeScript", "C# / .NET", "SQL Server", "SSIS", "Python"].map((t) => (
               <li key={t}>{t}</li>
             ))}
           </ul>
