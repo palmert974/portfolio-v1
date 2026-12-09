@@ -229,25 +229,55 @@ export const highlights = [
   { src: "/assets/Global.jpeg", alt: "Northeastern Global Recreation Ambassador profile card", title: "Global Recreation Ambassador", text: "Represented Northeastern's Miami campus. Also AmeriCorps and Habitat for Humanity." },
 ];
 
-// Languages used in 2025-2026, each with where it was used (proof over a bare list).
-export const languages = [
-  { name: "T-SQL", color: "teal", use: "Stored procedures, views, reconciliation, data fixes and query tuning on SQL Server" },
-  { name: "C#", color: "blue", use: ".NET Web API endpoints and ASP.NET WebForms booking screens" },
-  { name: "TypeScript", color: "blue", use: "Angular search, detail and history screens with unit tests" },
-  { name: "JavaScript", color: "gold", use: "React apps, this portfolio and Shopify theme behavior" },
-  { name: "Python", color: "green", use: "Daily booking data job, test runners and data checks" },
-  { name: "SCSS / CSS", color: "pink", use: "BEM, mobile-first layouts and theming" },
-  { name: "HTML", color: "pink", use: "Semantic, accessible markup" },
-  { name: "Liquid", color: "gold", use: "Custom Shopify theme sections" },
+// Skills shown as logo tiles. Logos come from the MIT-licensed Devicon set; tiles
+// without a logo show the first letters instead. "use" is where I used it this year.
+const ICONS = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons";
+
+export const skillGroups = [
+  ["all", "All"],
+  ["frontend", "Front-end"],
+  ["backend", "Back-end"],
+  ["data", "Data"],
+  ["delivery", "Testing and delivery"],
+  ["security", "Security and AI"],
 ];
 
-export const stack = [
-  ["Front-end", ["React", "Angular", "TypeScript", "SCSS / BEM", "Responsive design", "Accessibility", "Vite"]],
-  ["Back-end", ["C#", ".NET Web API", "ASP.NET WebForms", "Entity Framework", "Node.js", "Express", "REST APIs"]],
-  ["Data and reporting", ["SQL Server", "Stored procedures", "SSIS", "Python", "pandas", "Query tuning", "Tableau", "Excel"]],
-  ["Testing and delivery", ["Jasmine / Karma", "UAT", "Regression testing", "Swagger", "Git", "GitHub pull requests", "Change requests"]],
-  ["Security", ["Vulnerability scanning", "Secure package management", "Privileged access", "Log monitoring", "Data privacy"]],
-  ["Cloud, AI and tools", ["AWS", "Vercel", "GitHub Copilot", "Claude Code", "Jira", "Confluence", "Visual Studio", "VS Code"]],
+export const skillTiles = [
+  { name: "React", group: "frontend", icon: `${ICONS}/react/react-original.svg`, use: "This portfolio, DiscoverUs, demos" },
+  { name: "Angular", group: "frontend", icon: `${ICONS}/angular/angular-original.svg`, use: "Access audit screens at AAA" },
+  { name: "TypeScript", group: "frontend", icon: `${ICONS}/typescript/typescript-original.svg`, use: "Angular components and tests" },
+  { name: "JavaScript", group: "frontend", icon: `${ICONS}/javascript/javascript-original.svg`, use: "React apps, Shopify theme" },
+  { name: "Sass / SCSS", group: "frontend", icon: `${ICONS}/sass/sass-original.svg`, use: "BEM, mobile-first layouts" },
+  { name: "HTML", group: "frontend", icon: `${ICONS}/html5/html5-original.svg`, use: "Semantic, accessible markup" },
+  { name: "CSS", group: "frontend", icon: `${ICONS}/css3/css3-original.svg`, use: "Theming and responsive design" },
+  { name: "Vite", group: "frontend", icon: `${ICONS}/vitejs/vitejs-original.svg`, use: "Builds for React projects" },
+  { name: "Shopify Liquid", group: "frontend", icon: null, use: "Custom theme sections" },
+  { name: "C#", group: "backend", icon: `${ICONS}/csharp/csharp-original.svg`, use: "Web API and WebForms at AAA" },
+  { name: ".NET", group: "backend", icon: `${ICONS}/dotnetcore/dotnetcore-original.svg`, use: "ASP.NET Core Web API endpoints" },
+  { name: "Node.js", group: "backend", icon: `${ICONS}/nodejs/nodejs-original.svg`, use: "DiscoverUs API" },
+  { name: "Express", group: "backend", icon: `${ICONS}/express/express-original.svg`, use: "REST routes for DiscoverUs" },
+  { name: "Entity Framework", group: "backend", icon: null, use: "TheRewind data access" },
+  { name: "SQL Server", group: "data", icon: `${ICONS}/microsoftsqlserver/microsoftsqlserver-original.svg`, use: "Stored procedures, tuning, fixes" },
+  { name: "T-SQL", group: "data", icon: null, use: "My most-used language this year" },
+  { name: "SSIS", group: "data", icon: null, use: "Reconciliation packages every 30 min" },
+  { name: "Python", group: "data", icon: `${ICONS}/python/python-original.svg`, use: "Daily booking data job, test runners" },
+  { name: "pandas", group: "data", icon: `${ICONS}/pandas/pandas-original.svg`, use: "iTunes ETL pipeline" },
+  { name: "Tableau", group: "data", icon: null, use: "Reports and data sources" },
+  { name: "Git", group: "delivery", icon: `${ICONS}/git/git-original.svg`, use: "Branch per story" },
+  { name: "GitHub", group: "delivery", icon: `${ICONS}/github/github-original.svg`, use: "Pull requests and reviews" },
+  { name: "Jasmine", group: "delivery", icon: `${ICONS}/jasmine/jasmine-original.svg`, use: "Angular unit tests" },
+  { name: "Swagger", group: "delivery", icon: `${ICONS}/swagger/swagger-original.svg`, use: "API testing" },
+  { name: "UAT and regression", group: "delivery", icon: null, use: "Before every release" },
+  { name: "Change requests", group: "delivery", icon: null, use: "Deploy and rollback scripts" },
+  { name: "Jira", group: "delivery", icon: `${ICONS}/jira/jira-original.svg`, use: "72 stories this year" },
+  { name: "Vercel", group: "delivery", icon: `${ICONS}/vercel/vercel-original.svg`, use: "Hosting my projects" },
+  { name: "Vulnerability scanning", group: "security", icon: null, use: "Triage and fix planning" },
+  { name: "Secure packages", group: "security", icon: null, use: "Scanned package library only" },
+  { name: "Privileged access", group: "security", icon: null, use: "Production server access" },
+  { name: "Log monitoring", group: "security", icon: null, use: "Process logging" },
+  { name: "AWS", group: "security", icon: null, use: "Team chatbot account" },
+  { name: "GitHub Copilot", group: "security", icon: null, use: "First drafts, then my review" },
+  { name: "Claude Code", group: "security", icon: null, use: "Tests, docs, checks" },
 ];
 
 // Analysis and investigation work at AAA, stated with the numbers behind it.

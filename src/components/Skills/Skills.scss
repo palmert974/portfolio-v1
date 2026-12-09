@@ -2,98 +2,127 @@
 @use "../../styles/mixins" as *;
 
 .skills {
-  &__subtitle {
-    font-size: 1.3rem;
-    margin-bottom: $space-4;
-  }
-
-  &__languages {
-    display: grid;
-    gap: $space-3;
-    list-style: none;
-    margin: 0 0 $space-7;
-    padding: 0;
-
-    @include tablet {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    @include desktop {
-      grid-template-columns: repeat(4, 1fr);
-    }
-  }
-
-  &__lang {
-    --lang: var(--color-primary);
-    display: grid;
-    gap: $space-1;
-    padding: $space-4;
-    border-radius: $radius;
-    background: color-mix(in srgb, var(--lang) 10%, var(--color-surface));
-    border-top: 4px solid var(--lang);
-
-    &--teal { --lang: var(--color-teal); }
-    &--blue { --lang: var(--color-blue); }
-    &--gold { --lang: var(--text-gold); }
-    &--pink { --lang: var(--color-pink); }
-    &--green { --lang: var(--color-primary); }
-  }
-
-  &__lang-name {
-    font-family: $font-display;
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--lang);
-  }
-
-  &__lang-use {
-    font-size: 0.9rem;
-    color: var(--color-muted);
-  }
-
-  &__list {
-    margin: 0;
-  }
-
-  &__row {
-    display: grid;
-    gap: $space-2;
-    padding-block: $space-4;
-    border-top: 1px solid var(--color-line);
-
-    &:last-child {
-      border-bottom: 1px solid var(--color-line);
-    }
-
-    @include tablet {
-      grid-template-columns: 200px 1fr;
-      gap: $space-6;
-      align-items: center;
-    }
-
-    dt {
-      font-weight: 600;
-    }
-
-    dd {
-      margin: 0;
-    }
-  }
-
-  &__tags {
+  &__filters {
     display: flex;
     flex-wrap: wrap;
     gap: $space-2;
+    margin-bottom: $space-6;
+  }
+
+  &__filter {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+    font: 600 0.9rem $font-body;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--color-line);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      border-color: var(--color-ink);
+    }
+
+    &--on,
+    &--on:hover {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: var(--color-on-primary);
+    }
+  }
+
+  &__count {
+    font-size: 0.75rem;
+    padding: 0.05rem 0.45rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, currentColor 15%, transparent);
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $space-3;
     list-style: none;
     margin: 0;
     padding: 0;
 
-    li {
-      font-size: 0.875rem;
-      padding: 0.25rem 0.7rem;
-      border-radius: 999px;
-      background: var(--color-surface);
-      border: 1px solid var(--color-line);
+    @include tablet {
+      grid-template-columns: repeat(4, 1fr);
+      gap: $space-4;
     }
+
+    @include desktop {
+      grid-template-columns: repeat(6, 1fr);
+    }
+  }
+}
+
+// One skill tile: logo, name and where I used it. Each group has its own accent.
+.skill {
+  --accent: var(--color-teal);
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: $space-2;
+  padding: $space-5 $space-3 $space-4;
+  text-align: center;
+  border-radius: $radius;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  animation: tile-in 0.35s ease both;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+  }
+
+  &--frontend { --accent: var(--color-pink); }
+  &--backend { --accent: var(--color-blue); }
+  &--data { --accent: var(--color-teal); }
+  &--delivery { --accent: var(--text-gold); }
+  &--security { --accent: var(--color-primary); }
+
+  &__logo {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--accent) 10%, var(--color-bg));
+
+    img {
+      width: 34px;
+      height: 34px;
+    }
+  }
+
+  &__initials {
+    font-family: $font-display;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--accent);
+  }
+
+  &__name {
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  &__use {
+    font-size: 0.8rem;
+    line-height: 1.35;
+    color: var(--color-muted);
+  }
+}
+
+@keyframes tile-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
   }
 }
