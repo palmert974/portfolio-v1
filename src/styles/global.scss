@@ -24,6 +24,11 @@
   --tint-teal: #d8efed;
   --tint-blue: #e1e9fa;
   --color-link: #b02c52;
+  // Darker shades for small colored text, so pills pass WCAG AA contrast.
+  --text-pink: #a32449;
+  --text-teal: #0d5f5d;
+  --text-blue: #2c55b0;
+  --text-gold: #7f5400;
   --shadow: 0 1px 2px rgba(29, 43, 36, 0.06), 0 8px 24px rgba(29, 43, 36, 0.06);
   color-scheme: light;
 }
@@ -49,6 +54,10 @@
   --tint-teal: #17302f;
   --tint-blue: #1d2538;
   --color-link: #f28fab;
+  --text-pink: #f28fab;
+  --text-teal: #6fd3ce;
+  --text-blue: #a3bcf3;
+  --text-gold: #f0bb4a;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
   color-scheme: dark;
 }

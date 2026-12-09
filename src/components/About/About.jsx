@@ -9,7 +9,7 @@ export default function About() {
         <h2 className="section__title" id="about-title">The long way into tech</h2>
         <p className="section__intro">
           I'm a first-generation college graduate who came to code after years of helping customers and checking
-          other people's work. Every stop on this route taught me something I still use when I build.
+          other people's work.
         </p>
 
         <div className="about__layout">

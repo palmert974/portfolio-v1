@@ -241,6 +241,15 @@ $keyword-colors: (
     }
   }
 
+  // Department and Last change only show on tablet and up.
+  &__wide {
+    display: none;
+
+    @include tablet {
+      display: table-cell;
+    }
+  }
+
   &__row-button {
     font: inherit;
     color: var(--color-primary);
@@ -265,7 +274,7 @@ $keyword-colors: (
 
     &--inactive {
       background: color-mix(in srgb, var(--color-pink) 14%, transparent);
-      color: var(--color-pink);
+      color: var(--text-pink);
     }
   }
 
@@ -282,11 +291,12 @@ $keyword-colors: (
     padding: $space-4;
     background: var(--color-bg);
 
-    h6 {
-      font: 600 0.8rem $font-body;
-      color: var(--color-muted);
-      margin: $space-4 0 $space-2;
-    }
+  }
+
+  &__detail-label {
+    font: 600 0.8rem $font-body;
+    color: var(--color-muted);
+    margin: $space-4 0 $space-2;
   }
 
   &__person {

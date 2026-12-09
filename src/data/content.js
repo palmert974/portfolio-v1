@@ -12,6 +12,87 @@ export const resume = "/assets/Tamara-Palmer-Resume.pdf";
 
 export const caseStudies = [
   {
+    id: "audit",
+    color: "teal",
+    tags: ["React", "SCSS", "SQL Server", "C# .NET Web API", "Angular"],
+    kicker: "Work project · rebuilt as a public demo",
+    title: "Agent Access Audit",
+    summary:
+      "At AAA I built a read-only screen that shows managers which travel agents hold which reservation-system access. This is a public rebuild of the idea with made-up data, so you can try it below.",
+    meta: [
+      ["Role", "Requirements, database, API and UI"],
+      ["When", "2026"],
+      ["At work", "SQL Server, C# .NET Web API, Angular"],
+      ["This demo", "React, SCSS, made-up data"],
+    ],
+    result: "Database, API and Angular screens are in team code review at AAA, with unit tests on each screen. The demo below uses made-up data.",
+    links: [],
+    demo: true,
+    sections: [
+      {
+        heading: "The problem",
+        body: "Access to the airline reservation system is granted through profiles with dozens of keywords. Managers had no single place to see who had what, so audits meant spreadsheets and guesswork.",
+      },
+      {
+        heading: "What I did at AAA",
+        list: [
+          "Ran requirements and field-mapping sessions with the business, then kept one dated decision log.",
+          "Built the SQL Server tables, load scripts and five read stored procedures.",
+          "Built .NET Web API endpoints and Angular search, detail and history views with CSV export.",
+          "Reworked the screen to read-only after a business review, so the data only lives in one place.",
+        ],
+      },
+      {
+        heading: "Decisions",
+        list: [
+          "Read-only by design: no edit buttons means no way for the screen and the source system to drift apart.",
+          "I used GitHub Copilot for first drafts from versioned prompt files, then reviewed, tested and rewrote each change before code review.",
+        ],
+      },
+      {
+        heading: "What I'd do differently",
+        body: "I would have shown a clickable prototype to the business before building the API. When I finally did, it changed the design from edit screens to read-only and saved a round of rework.",
+      },
+    ],
+  },
+  {
+    id: "discoverus",
+    color: "pink",
+    tags: ["React", "Redux", "Node.js", "Express", "Spotify API", "SASS"],
+    kicker: "BrainStation capstone · full-stack",
+    title: "DiscoverUs",
+    summary:
+      "A platform for independent musicians: discover unsigned artists, listen to curated playlists and submit music for review.",
+    meta: [
+      ["Role", "Solo developer"],
+      ["When", "2023"],
+    ],
+    result: "Shipped as my BrainStation capstone and still live, with a working Spotify-powered dashboard.",
+    links: [
+      { label: "Live demo", href: "https://discoverous.vercel.app" },
+      { label: "Code", href: "https://github.com/palmert974/CapstoneProject" },
+    ],
+    hero: { src: "/assets/discoverus-showcase.jpg", alt: "DiscoverUs playlist dashboard on desktop and the home screen on a phone" },
+    sections: [
+      {
+        heading: "The problem",
+        body: "Unsigned artists struggle to get heard, and listeners who want new music have to dig through algorithm-driven feeds that favor big names.",
+      },
+      {
+        heading: "What I did",
+        list: [
+          "Designed and built browse, artist profile, dashboard and sign-up pages in React with Redux for shared state.",
+          "Built an Express API that pulls artist and track data from the Spotify API.",
+          "Added a music submission flow and an admin view for reviewing submissions.",
+        ],
+      },
+      {
+        heading: "What I'd do differently",
+        body: "This was my first full-stack app, and the layout shows it on wide screens. The demo uses well-known artists as placeholder data; a real launch would only feature unsigned artists. Today I'd start mobile-first with a proper grid, add loading and error states for every API call, and write tests for the submission flow.",
+      },
+    ],
+  },
+  {
     id: "planted",
     color: "gold",
     tags: ["Shopify Liquid", "Tailwind CSS", "JavaScript", "Swiper", "Cloudflare DNS"],
@@ -55,87 +136,6 @@ export const caseStudies = [
       {
         heading: "What I'd do differently",
         body: "My first rounds were built from screenshots and missed details the client cared about. Now I audit the reference site's real markup before writing a line, and I check each section with the client before starting the next.",
-      },
-    ],
-  },
-  {
-    id: "audit",
-    color: "teal",
-    tags: ["React", "SCSS", "SQL Server", "C# .NET Web API", "Angular"],
-    kicker: "Work project · rebuilt as a public demo",
-    title: "Agent Access Audit",
-    summary:
-      "At AAA I built a read-only screen that shows managers which travel agents hold which reservation-system access. This is a public rebuild of the idea with made-up data, so you can try it below.",
-    meta: [
-      ["Role", "Requirements, database, API and UI"],
-      ["When", "2026"],
-      ["At work", "SQL Server, C# .NET Web API, Angular"],
-      ["This demo", "React, SCSS, made-up data"],
-    ],
-    result: "In code review at AAA with 128 access profiles loaded and 26+ unit tests passing. The demo below uses made-up data.",
-    links: [],
-    demo: true,
-    sections: [
-      {
-        heading: "The problem",
-        body: "Access to the airline reservation system is granted through profiles with dozens of keywords. Managers had no single place to see who had what, so audits meant spreadsheets and guesswork.",
-      },
-      {
-        heading: "What I did at AAA",
-        list: [
-          "Ran requirements and field-mapping sessions with the business, then kept one dated decision log.",
-          "Built the SQL Server tables, load scripts and five read stored procedures.",
-          "Built .NET Web API endpoints and Angular search, detail and history views with CSV export.",
-          "Reworked the screen to read-only after a business review, so the reservation system stays the single source of truth.",
-        ],
-      },
-      {
-        heading: "Decisions",
-        list: [
-          "Read-only by design: no edit buttons means no way for the screen and the source system to drift apart.",
-          "Built with GitHub Copilot agent mode from versioned prompt files, then reviewed and unit tested every change before code review.",
-        ],
-      },
-      {
-        heading: "What I'd do differently",
-        body: "I would have shown a clickable prototype to the business before building the API. When I finally did, it changed the design from edit screens to read-only and saved a round of rework.",
-      },
-    ],
-  },
-  {
-    id: "discoverus",
-    color: "pink",
-    tags: ["React", "Redux", "Node.js", "Express", "Spotify API", "SASS"],
-    kicker: "BrainStation capstone · full-stack",
-    title: "DiscoverUs",
-    summary:
-      "A platform for independent musicians: discover unsigned artists, listen to curated playlists and submit music for review.",
-    meta: [
-      ["Role", "Solo developer"],
-      ["When", "2023"],
-    ],
-    result: "Shipped as my BrainStation capstone and still live, with a working Spotify-powered dashboard.",
-    links: [
-      { label: "Live demo", href: "https://discoverous.vercel.app" },
-      { label: "Code", href: "https://github.com/palmert974/CapstoneProject" },
-    ],
-    hero: { src: "/assets/discoverus-showcase.jpg", alt: "DiscoverUs playlist dashboard on desktop and the home screen on a phone" },
-    sections: [
-      {
-        heading: "The problem",
-        body: "Unsigned artists struggle to get heard, and listeners who want new music have to dig through algorithm-driven feeds that favor big names.",
-      },
-      {
-        heading: "What I did",
-        list: [
-          "Designed and built browse, artist profile, dashboard and sign-up pages in React with Redux for shared state.",
-          "Built an Express API that pulls artist and track data from the Spotify API.",
-          "Added a music submission flow and an admin view for reviewing submissions.",
-        ],
-      },
-      {
-        heading: "What I'd do differently",
-        body: "This was my first full-stack app, and the layout shows it on wide screens. Today I'd start mobile-first with a proper grid, add loading and error states for every API call, and write tests for the submission flow.",
       },
     ],
   },
@@ -206,10 +206,10 @@ export const aaa = {
   intro:
     "I work on the Travel IT team behind the club's travel booking platform: 72 Jira stories so far across SQL Server, SSIS, C#, Angular, Python and Tableau.",
   highlights: [
-    ["Booking reconciliation pipeline", "Python, SSIS and SQL Server compare airline bookings across three systems every 30 minutes, about 16,800 records."],
+    ["Access audit screen", "SQL Server tables, five stored procedures, a .NET Web API and Angular screens with CSV export."],
     ["Per-traveler fare billing", "Fixed pricing across four stored procedures so infants and children are billed their own fare. 10 of 10 test cases pass."],
-    ["Report speed-up", "Found a per-row function behind a 16-minute report and partnered on the rewrite: 49% faster in testing."],
-    ["Commission root cause", "Traced orphan commission records to four code paths across eight stored procedures (379 bookings)."],
+    ["Duplicate-save guard", "Angular guard plus a Web API conflict response, then removed duplicate rows and added unique indexes."],
+    ["Reconciliation pipeline", "SSIS packages and stored procedures that run every 30 minutes, with error handling and alert emails."],
     ["Overbooking guard", "Stopped agents from selling full group-trip options on the booking form (C#, ASP.NET WebForms)."],
     ["Releases and security", "Ship through change requests with rollback scripts; triage Snyk vulnerability findings."],
   ],
@@ -217,7 +217,7 @@ export const aaa = {
 
 export const earlierRoles = [
   ["Quality Analyst", "Visio Lending", "2022 – 2025", "Reviewed 5,200+ loan files a year at 99.8% accuracy; automated Salesforce and Excel workflows, cutting processing time 35%."],
-  ["Mortgage Underwriter", "United Wholesale Mortgage", "2021 – 2022", "Analyzed income, asset and credit data against investor guidelines."],
+  ["Mortgage Underwriter / Analyst", "United Wholesale Mortgage", "2021 – 2022", "Analyzed income, asset and credit data against investor guidelines."],
   ["Technical Analyst", "Verizon", "2019 – 2020", "Resolved incidents in ServiceNow and Salesforce; onboarded 50+ business clients at 120% of target."],
   ["Technical Analyst", "Amazon", "2015 – 2019", "Supported 1,000+ clients at a 98% resolution rate and wrote knowledge-base articles."],
 ];
@@ -225,13 +225,13 @@ export const earlierRoles = [
 // Stops on the route map in the About section.
 export const journey = [
   { color: "gold", year: "Roots", place: "Detroit and Jamaica", text: "Where I'm from." },
-  { color: "blue", year: "2015", place: "Amazon", text: "Technical support. Learned to solve problems fast." },
+  { color: "blue", year: "2015", place: "Amazon", text: "Technical support for 1,000+ clients." },
   { color: "blue", year: "2019", place: "Verizon", text: "Business clients and incident tickets." },
   { color: "pink", year: "2021", place: "Mortgage quality", text: "Underwriting, then 99.8% accuracy in QA." },
   { color: "teal", year: "2023", place: "BrainStation", text: "Software engineering bootcamp. Chase Scholarship." },
   { color: "teal", year: "2024", place: "Northeastern", text: "B.S. in IT. One of the Miami campus's first graduates." },
   { color: "teal", year: "2025", place: "WOS cohort", text: "Selected for a developer training cohort." },
-  { color: "green", year: "Now", place: "AAA Travel IT", text: "Building the systems behind a travel platform." },
+  { color: "green", year: "Now", place: "AAA Travel IT", text: "Developer on the club's travel booking platform." },
 ];
 
 export const highlights = [
@@ -269,12 +269,12 @@ export const stack = [
 
 // Analysis and investigation work at AAA, stated with the numbers behind it.
 export const analysis = [
-  { figure: "3 systems", title: "Booking reconciliation", color: "teal", text: "Compared airline bookings across the reservation system, the booking platform and accounting, then sorted about 16,800 records into reconciled, portal-only and missing." },
-  { figure: "379", title: "Commission root cause", color: "pink", text: "Followed a 19-step query trail across eight stored procedures and found four separate causes behind orphan commission records worth about $168K." },
+  { figure: "16,800", title: "Booking reconciliation", color: "teal", text: "Compared airline bookings across the reservation system, the booking platform and accounting, then sorted about 16,800 records into reconciled, portal-only and missing." },
+  { figure: "379", title: "Commission root cause", color: "pink", text: "Followed a 19-step query trail across eight stored procedures and found four separate causes behind 379 orphan commission records." },
   { figure: "49%", title: "Report performance", color: "gold", text: "Timed a 16-minute report row by row, found a function running once per row, ruled out index changes and partnered on a rewrite that cut the runtime 49% in testing." },
   { figure: "22,871", title: "Data validation", color: "blue", text: "Checked every cancelled airline booking after a system migration and confirmed the data was flowing correctly, so no fix was needed." },
   { figure: "269 of 407", title: "Impact sizing", color: "green", text: "Measured how many commissions an office merge routed to the wrong branch so the business could size the fix before any code changed." },
-  { figure: "Tableau", title: "Reporting", color: "teal", text: "Built and updated Tableau reports and rebuilt a data source with a bad join, proving the fix with row counts before publishing." },
+  { figure: "0 rows lost", title: "Tableau reporting", color: "teal", text: "Built and updated Tableau reports and rebuilt a data source with a bad join, proving the fix with row counts before publishing." },
 ];
 
 export const recognition = [

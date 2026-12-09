@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { profiles, OFFICES, KEYWORDS } from "../../data/auditData.js";
 import "./AuditDemo.scss";
 
@@ -6,9 +6,9 @@ const COLUMNS = [
   ["id", "Profile"],
   ["name", "Agent"],
   ["office", "Office"],
-  ["department", "Department"],
+  ["department", "Department", true],
   ["status", "Status"],
-  ["lastChange", "Last change"],
+  ["lastChange", "Last change", true],
 ];
 
 const keywordLabel = Object.fromEntries(KEYWORDS.map((k) => [k.code, k.label]));
@@ -31,27 +31,44 @@ export default function AuditDemo() {
   const [sort, setSort] = useState({ key: "name", dir: 1 });
   const [selectedId, setSelectedId] = useState(null);
 
-  const rows = useMemo(() => {
+  const detailRef = useRef(null);
+
+  // Every filter except status: the summary tiles count across both statuses.
+  const matching = useMemo(() => {
     const q = query.trim().toLowerCase();
     return profiles
       .filter((p) => office === "All" || p.office === office)
-      .filter((p) => status === "All" || p.status === status)
       .filter((p) => !keyword || p.keywords.includes(keyword))
-      .filter((p) => !q || p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q))
-      .sort((a, b) => String(a[sort.key]).localeCompare(String(b[sort.key])) * sort.dir);
-  }, [query, office, status, keyword, sort]);
+      .filter((p) => !q || p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q));
+  }, [query, office, keyword]);
+
+  const rows = useMemo(
+    () =>
+      matching
+        .filter((p) => status === "All" || p.status === status)
+        .sort((a, b) => String(a[sort.key]).localeCompare(String(b[sort.key])) * sort.dir),
+    [matching, status, sort]
+  );
 
   const selected = profiles.find((p) => p.id === selectedId);
 
   const totals = useMemo(
     () => ({
-      active: rows.filter((p) => p.status === "Active").length,
-      inactive: rows.filter((p) => p.status === "Inactive").length,
-      admin: rows.filter((p) => p.keywords.includes("ADM")).length,
-      offices: new Set(rows.map((p) => p.office)).size,
+      active: matching.filter((p) => p.status === "Active").length,
+      inactive: matching.filter((p) => p.status === "Inactive").length,
+      admin: matching.filter((p) => p.keywords.includes("ADM")).length,
+      offices: new Set(matching.map((p) => p.office)).size,
     }),
-    [rows]
+    [matching]
   );
+
+  // On narrow screens the detail panel sits below the table, so bring it into view.
+  const selectProfile = (id) => {
+    setSelectedId(id);
+    if (window.matchMedia("(max-width: 1199px)").matches) {
+      requestAnimationFrame(() => detailRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }));
+    }
+  };
 
   const changeSort = (key) =>
     setSort((s) => ({ key, dir: s.key === key ? -s.dir : 1 }));
@@ -138,8 +155,8 @@ export default function AuditDemo() {
             <caption className="visually-hidden">Agent access profiles. Select a row to see details.</caption>
             <thead>
               <tr>
-                {COLUMNS.map(([key, label]) => (
-                  <th key={key} scope="col" aria-sort={sort.key === key ? (sort.dir === 1 ? "ascending" : "descending") : "none"}>
+                {COLUMNS.map(([key, label, wideOnly]) => (
+                  <th key={key} scope="col" className={wideOnly ? "audit__wide" : undefined} aria-sort={sort.key === key ? (sort.dir === 1 ? "ascending" : "descending") : "none"}>
                     <button type="button" className="audit__sort" onClick={() => changeSort(key)}>
                       {label}
                       <span aria-hidden="true">{sort.key === key ? (sort.dir === 1 ? " ↑" : " ↓") : ""}</span>
@@ -153,20 +170,27 @@ export default function AuditDemo() {
                 <tr
                   key={p.id}
                   className={p.id === selectedId ? "audit__row audit__row--selected" : "audit__row"}
-                  onClick={() => setSelectedId(p.id)}
+                  onClick={() => selectProfile(p.id)}
                 >
                   <td>
-                    <button type="button" className="audit__row-button" onClick={() => setSelectedId(p.id)}>
+                    <button
+                      type="button"
+                      className="audit__row-button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        selectProfile(p.id);
+                      }}
+                    >
                       {p.id}
                     </button>
                   </td>
                   <td>{p.name}</td>
                   <td>{p.office}</td>
-                  <td>{p.department}</td>
+                  <td className="audit__wide">{p.department}</td>
                   <td>
                     <span className={`audit__status audit__status--${p.status.toLowerCase()}`}>{p.status}</span>
                   </td>
-                  <td>{p.lastChange}</td>
+                  <td className="audit__wide">{p.lastChange}</td>
                 </tr>
               ))}
             </tbody>
@@ -174,19 +198,19 @@ export default function AuditDemo() {
           {!rows.length && <p className="audit__empty">No profiles match these filters.</p>}
         </div>
 
-        <aside className="audit__detail" aria-live="polite">
+        <aside className="audit__detail" aria-live="polite" ref={detailRef}>
           {selected ? (
             <>
               <div className="audit__person">
                 <span className="audit__avatar" aria-hidden="true">
                   {selected.name.split(" ").map((n) => n[0]).join("")}
                 </span>
-                <h5 className="audit__detail-title">{selected.name}</h5>
+                <h4 className="audit__detail-title">{selected.name}</h4>
               </div>
               <p className="audit__detail-sub">
                 {selected.id} · {selected.department} · {selected.office}
               </p>
-              <h6>Access keywords</h6>
+              <p className="audit__detail-label">Access keywords</p>
               <ul className="audit__keywords">
                 {selected.keywords.map((k) => (
                   <li key={k} className={`audit__kw audit__chip--${k.toLowerCase()}`}>
@@ -194,7 +218,7 @@ export default function AuditDemo() {
                   </li>
                 ))}
               </ul>
-              <h6>Change history</h6>
+              <p className="audit__detail-label">Change history</p>
               <ol className="audit__history">
                 {selected.history.map((h) => (
                   <li key={h.date + h.change}>

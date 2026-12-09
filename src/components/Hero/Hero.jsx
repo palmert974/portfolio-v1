@@ -11,10 +11,10 @@ export default function Hero() {
             I build <mark className="hero__mark">web apps</mark> and the <mark className="hero__mark hero__mark--pink">data tools</mark> behind them.
           </h1>
           <p className="hero__lead">
-            I'm a DevOps Support Analyst at AAA, where I write SQL Server, SSIS, C# and Angular for the club's
-            travel booking platform. Before I wrote code, I spent about ten years in support and quality roles at
-            Amazon, Verizon and two mortgage lenders. That's where I learned to care about the details people
-            actually feel.
+            I'm a developer on AAA's Travel IT team (my official title is DevOps Support Analyst). I write SQL
+            Server, SSIS, C# and Angular for the club's travel booking platform. Before I wrote code, I spent about
+            ten years in support and quality roles at Amazon, Verizon and two mortgage lenders, checking other
+            people's work. It made me the person on the team who tests the edge cases.
           </p>
           <p className="hero__lead">
             I'm looking for my next role as a front-end or full-stack developer, and I'm open to data and QA

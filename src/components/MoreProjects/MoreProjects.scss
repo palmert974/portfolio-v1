@@ -56,10 +56,10 @@
     color: var(--tag);
     background: color-mix(in srgb, var(--tag) 14%, var(--color-surface));
 
-    &--gold { --tag: #9a6a05; }
-    &--blue { --tag: var(--color-blue); }
-    &--teal { --tag: var(--color-teal); }
-    &--pink { --tag: var(--color-pink); }
+    &--gold { --tag: var(--text-gold); }
+    &--blue { --tag: var(--text-blue); }
+    &--teal { --tag: var(--text-teal); }
+    &--pink { --tag: var(--text-pink); }
   }
 
   &__desc {
