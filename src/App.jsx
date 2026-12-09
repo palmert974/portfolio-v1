@@ -10,9 +10,11 @@ import About from "./components/About/About.jsx";
 import Contact from "./components/Contact/Contact.jsx";
 import Footer from "./components/Footer/Footer.jsx";
 import useRoute from "./hooks/useRoute.js";
+import useReveal from "./hooks/useReveal.js";
 
 export default function App() {
   const route = useRoute();
+  useReveal(route.page + (route.id || ""));
 
   return (
     <>
