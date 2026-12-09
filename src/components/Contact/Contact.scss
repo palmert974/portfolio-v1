@@ -31,18 +31,8 @@
     font-size: 0.95rem;
   }
 
-  &__resumes {
-    list-style: none;
-    margin: $space-3 0 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: $space-3;
-
-    span[aria-hidden] {
-      font-size: 0.75rem;
-      color: var(--color-muted);
-    }
+  &__resume {
+    margin-top: $space-3;
   }
 
   &__refs {

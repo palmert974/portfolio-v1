@@ -8,11 +8,7 @@ export const contact = {
   formspree: "https://formspree.io/f/xjkonjor",
 };
 
-export const resumes = [
-  { label: "Software Developer", file: "/assets/Tamara-Palmer-Resume-Developer.pdf" },
-  { label: "Data Analyst / Engineer", file: "/assets/Tamara-Palmer-Resume-Data.pdf" },
-  { label: "QA / Application Support", file: "/assets/Tamara-Palmer-Resume-QA-Support.pdf" },
-];
+export const resume = "/assets/Tamara-Palmer-Resume.pdf";
 
 export const caseStudies = [
   {

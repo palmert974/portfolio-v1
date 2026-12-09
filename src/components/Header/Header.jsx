@@ -1,5 +1,6 @@
 import { useState } from "react";
 import useTheme from "../../hooks/useTheme.js";
+import { resume } from "../../data/content.js";
 import "./Header.scss";
 
 const LINKS = [
@@ -49,7 +50,7 @@ export default function Header() {
           >
             {theme === "light" ? <MoonIcon /> : <SunIcon />}
           </button>
-          <a className="button button--primary button--small" href="#resume" onClick={() => setOpen(false)}>
+          <a className="button button--primary button--small" href={resume} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
             Resume
           </a>
         </nav>

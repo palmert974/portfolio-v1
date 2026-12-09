@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { contact, references, resumes } from "../../data/content.js";
+import { contact, references, resume } from "../../data/content.js";
 import "./Contact.scss";
 
 export default function Contact() {
@@ -35,17 +35,11 @@ export default function Contact() {
           </p>
 
           <h3 className="contact__subtitle" id="resume">Resume</h3>
-          <p className="contact__muted">One page each, tuned for the kind of role.</p>
-          <ul className="contact__resumes">
-            {resumes.map((r) => (
-              <li key={r.file}>
-                <a className="button" href={r.file} target="_blank" rel="noreferrer">
-                  {r.label} <span aria-hidden="true">PDF</span>
-                  <span className="visually-hidden"> resume, PDF, opens in a new tab</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <p className="contact__muted">One page. Updated December 2026.</p>
+          <a className="button button--primary contact__resume" href={resume} target="_blank" rel="noreferrer">
+            Download my resume <span aria-hidden="true">(PDF)</span>
+            <span className="visually-hidden">, PDF, opens in a new tab</span>
+          </a>
 
           <h3 className="contact__subtitle">References</h3>
           <ul className="contact__refs">

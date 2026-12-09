@@ -1,4 +1,4 @@
-import { contact } from "../../data/content.js";
+import { contact, resume } from "../../data/content.js";
 import "./Hero.scss";
 
 export default function Hero() {
@@ -28,7 +28,7 @@ export default function Hero() {
           </ul>
           <div className="hero__actions">
             <a className="button button--primary" href="#work">See my work</a>
-            <a className="button" href="#resume">Get my resume</a>
+            <a className="button" href={resume} target="_blank" rel="noreferrer">Download resume</a>
             <a className="hero__email" href={`mailto:${contact.email}`}>{contact.email}</a>
           </div>
         </div>
