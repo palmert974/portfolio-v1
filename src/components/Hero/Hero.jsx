@@ -1,4 +1,5 @@
-import { contact, resume } from "../../data/content.js";
+import { contact, resume, places } from "../../data/content.js";
+import { GitHubIcon, LinkedInIcon, MailIcon } from "../Icons/Icons.jsx";
 import "./Hero.scss";
 
 export default function Hero() {
@@ -28,8 +29,27 @@ export default function Hero() {
           <div className="hero__actions">
             <a className="button button--primary" href="#work">See my work</a>
             <a className="button" href={resume} target="_blank" rel="noreferrer">Download resume</a>
-            <a className="hero__email" href={`mailto:${contact.email}`}>{contact.email}</a>
           </div>
+          <ul className="hero__social" aria-label="Find me online">
+            <li>
+              <a href={contact.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+                <GitHubIcon />
+              </a>
+            </li>
+            <li>
+              <a href={contact.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+                <LinkedInIcon />
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${contact.email}`} aria-label={`Email ${contact.email}`}>
+                <MailIcon />
+              </a>
+            </li>
+            <li className="hero__social-email">
+              <a href={`mailto:${contact.email}`}>{contact.email}</a>
+            </li>
+          </ul>
         </div>
         <figure className="hero__photo">
           <span className="hero__shape hero__shape--gold" aria-hidden="true" />
@@ -43,6 +63,14 @@ export default function Hero() {
           />
           <figcaption className="hero__caption">Dallas, Texas. Open to remote.</figcaption>
         </figure>
+      </div>
+      <div className="hero__places container">
+        <p className="hero__places-label">Where I've worked and studied</p>
+        <ul className="hero__places-list">
+          {places.map((p) => (
+            <li key={p}>{p}</li>
+          ))}
+        </ul>
       </div>
     </section>
   );

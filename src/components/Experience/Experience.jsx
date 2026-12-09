@@ -16,6 +16,11 @@ export default function Experience() {
           <div>
             <p className="experience__intro">{aaa.intro}</p>
             <p className="experience__note">{aaa.note}</p>
+            <ul className="experience__tags" aria-label="Tools used at AAA">
+              {aaa.tags.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
             <dl className="experience__highlights">
               {aaa.highlights.map(([title, text]) => (
                 <div className="experience__highlight" key={title}>

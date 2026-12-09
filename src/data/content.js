@@ -10,6 +10,8 @@ export const contact = {
 
 export const resume = "/assets/Tamara-Palmer-Resume.pdf";
 
+export const places = ["AAA Auto Club Enterprises", "Amazon", "Verizon", "Visio Lending", "United Wholesale Mortgage", "Northeastern University", "BrainStation"];
+
 export const caseStudies = [
   {
     id: "audit",
@@ -184,6 +186,7 @@ export const aaa = {
   title: "DevOps Support Analyst",
   company: "AAA Auto Club Enterprises",
   when: "Oct 2025 – Present",
+  tags: ["SQL Server", "T-SQL", "SSIS", "C#", ".NET Web API", "Angular", "TypeScript", "Python", "Tableau", "Git"],
   note: "Hired full-time in July 2026 after starting as a contract developer through Workforce Opportunity Services.",
   intro:
     "I work on the Travel IT team behind the club's travel booking platform: 72 Jira stories so far across SQL Server, SSIS, C#, Angular, Python and Tableau.",

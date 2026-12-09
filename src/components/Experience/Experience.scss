@@ -38,6 +38,24 @@
     margin-bottom: $space-6;
   }
 
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+    list-style: none;
+    margin: 0 0 $space-6;
+    padding: 0;
+
+    li {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: var(--tint-teal);
+      color: var(--text-teal);
+    }
+  }
+
   &__highlights {
     display: grid;
     gap: $space-5;
