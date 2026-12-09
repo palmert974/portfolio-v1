@@ -1,0 +1,111 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-line);
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 64px;
+    position: relative;
+  }
+
+  &__brand {
+    font-family: $font-display;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  &__menu-button {
+    font: 600 0.95rem $font-body;
+    background: none;
+    border: 1px solid var(--color-line);
+    border-radius: $radius-sm;
+    padding: 0.45rem 0.8rem;
+    color: var(--color-ink);
+    cursor: pointer;
+
+    @include tablet {
+      display: none;
+    }
+  }
+
+  // Mobile: a dropdown panel under the bar. Tablet and up: an inline row.
+  &__nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $space-4;
+    padding: $space-5 $space-4;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+
+    &--open {
+      display: flex;
+    }
+
+    @include tablet {
+      display: flex;
+      position: static;
+      flex-direction: row;
+      align-items: center;
+      gap: $space-5;
+      padding: 0;
+      background: none;
+      border: 0;
+    }
+  }
+
+  &__links {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    @include tablet {
+      flex-direction: row;
+      gap: $space-5;
+    }
+  }
+
+  &__link {
+    color: var(--color-muted);
+    text-decoration: none;
+    font-weight: 500;
+
+    &:hover {
+      color: var(--color-ink);
+    }
+  }
+
+  &__theme {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--color-ink);
+    }
+  }
+}

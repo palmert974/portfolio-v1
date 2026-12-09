@@ -1,0 +1,42 @@
+import { contact } from "../../data/content.js";
+import "./Hero.scss";
+
+export default function Hero() {
+  return (
+    <section className="hero" aria-labelledby="hero-title">
+      <div className="hero__inner container">
+        <div className="hero__text">
+          <p className="hero__hello">Hi, I'm Tamara.</p>
+          <h1 className="hero__title" id="hero-title">
+            I build web apps and the data tools behind them.
+          </h1>
+          <p className="hero__lead">
+            I'm a DevOps Support Analyst at AAA, where I write SQL Server, SSIS, C# and Angular for the club's
+            travel booking platform. Before I wrote code, I spent about ten years in support and quality roles at
+            Amazon, Verizon and two mortgage lenders. That's where I learned to care about the details people
+            actually feel.
+          </p>
+          <p className="hero__lead">
+            I'm looking for my next role as a front-end or full-stack developer, and I'm open to data and QA
+            engineering roles too.
+          </p>
+          <div className="hero__actions">
+            <a className="button button--primary" href="#work">See my work</a>
+            <a className="button" href="#resume">Get my resume</a>
+            <a className="hero__email" href={`mailto:${contact.email}`}>{contact.email}</a>
+          </div>
+        </div>
+        <figure className="hero__photo">
+          <img
+            src="/assets/headshot-2026.jpg"
+            alt="Tamara Palmer smiling in a black top"
+            width="893"
+            height="1250"
+            fetchpriority="high"
+          />
+          <figcaption className="hero__caption">Dallas, Texas. Open to remote.</figcaption>
+        </figure>
+      </div>
+    </section>
+  );
+}

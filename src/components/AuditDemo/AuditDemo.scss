@@ -1,0 +1,219 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.audit {
+  margin-bottom: $space-7;
+  padding: $space-4;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: $radius;
+  box-shadow: var(--shadow);
+  font-size: 0.95rem;
+
+  @include tablet {
+    padding: $space-5;
+  }
+
+  &__bar {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: $space-2;
+    margin-bottom: $space-4;
+  }
+
+  &__label {
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  &__count {
+    color: var(--color-muted);
+  }
+
+  &__filters {
+    display: grid;
+    gap: $space-3;
+    margin-bottom: $space-3;
+
+    @include tablet {
+      grid-template-columns: 2fr 1fr 1fr auto;
+      align-items: end;
+    }
+  }
+
+  &__field {
+    display: grid;
+    gap: $space-1;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-muted);
+
+    input,
+    select {
+      font: 400 0.95rem $font-body;
+      color: var(--color-ink);
+      background: var(--color-bg);
+      border: 1px solid var(--color-line);
+      border-radius: $radius-sm;
+      padding: 0.55rem 0.7rem;
+      min-height: 42px;
+    }
+  }
+
+  &__export:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+    margin-bottom: $space-4;
+  }
+
+  &__chip {
+    font: 600 0.8rem $font-body;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    background: var(--color-bg);
+    color: var(--color-ink);
+    cursor: pointer;
+
+    &--on {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: var(--color-on-primary);
+    }
+  }
+
+  &__layout {
+    display: grid;
+    gap: $space-4;
+
+    @include desktop {
+      grid-template-columns: 1fr 280px;
+    }
+  }
+
+  &__table-wrap {
+    overflow: auto;
+    max-height: 420px;
+    border: 1px solid var(--color-line);
+    border-radius: $radius-sm;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+
+    th,
+    td {
+      text-align: left;
+      padding: 0.55rem 0.75rem;
+      border-bottom: 1px solid var(--color-line);
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      background: var(--color-surface-alt);
+      z-index: 1;
+    }
+  }
+
+  &__sort {
+    font: 600 0.85rem $font-body;
+    color: var(--color-ink);
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  &__row {
+    cursor: pointer;
+
+    &:hover {
+      background: var(--color-surface-alt);
+    }
+
+    &--selected,
+    &--selected:hover {
+      background: color-mix(in srgb, var(--color-primary) 14%, transparent);
+    }
+  }
+
+  &__row-button {
+    font: inherit;
+    color: var(--color-primary);
+    background: none;
+    border: 0;
+    padding: 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  &__status {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+
+    &--active {
+      background: color-mix(in srgb, var(--color-primary) 16%, transparent);
+      color: var(--color-primary);
+    }
+
+    &--inactive {
+      background: var(--color-surface-alt);
+      color: var(--color-muted);
+    }
+  }
+
+  &__empty,
+  &__hint {
+    padding: $space-4;
+    color: var(--color-muted);
+  }
+
+  &__detail {
+    border: 1px solid var(--color-line);
+    border-radius: $radius-sm;
+    padding: $space-4;
+    background: var(--color-bg);
+
+    h6 {
+      font: 600 0.8rem $font-body;
+      color: var(--color-muted);
+      margin: $space-4 0 $space-2;
+    }
+  }
+
+  &__detail-title {
+    font-size: 1.2rem;
+  }
+
+  &__detail-sub {
+    color: var(--color-muted);
+    font-size: 0.875rem;
+  }
+
+  &__keywords,
+  &__history {
+    margin: 0;
+    padding-left: 1.1rem;
+    display: grid;
+    gap: $space-1;
+  }
+
+  &__history time {
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+    margin-right: $space-2;
+  }
+}

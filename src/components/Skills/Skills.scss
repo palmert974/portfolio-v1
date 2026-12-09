@@ -1,0 +1,33 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.skills {
+  &__list {
+    margin: $space-5 0 0;
+  }
+
+  &__row {
+    display: grid;
+    gap: $space-1;
+    padding-block: $space-4;
+    border-top: 1px solid var(--color-line);
+
+    &:last-child {
+      border-bottom: 1px solid var(--color-line);
+    }
+
+    @include tablet {
+      grid-template-columns: 240px 1fr;
+      gap: $space-7;
+    }
+
+    dt {
+      font-weight: 600;
+    }
+
+    dd {
+      margin: 0;
+      color: var(--color-muted);
+    }
+  }
+}

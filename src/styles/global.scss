@@ -1,0 +1,183 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+// Theme tokens. Light is the default; the toggle sets data-theme on <html>.
+:root,
+[data-theme="light"] {
+  --color-bg: #f6f1e8;
+  --color-surface: #fffdf8;
+  --color-surface-alt: #efe7da;
+  --color-ink: #1d2b24;
+  --color-muted: #56615a;
+  --color-line: #e0d5c3;
+  --color-primary: #24513f;
+  --color-primary-hover: #1a3d2f;
+  --color-on-primary: #ffffff;
+  --color-accent: #b5832a;
+  --shadow: 0 1px 2px rgba(29, 43, 36, 0.06), 0 8px 24px rgba(29, 43, 36, 0.06);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --color-bg: #131714;
+  --color-surface: #1a1f1b;
+  --color-surface-alt: #222823;
+  --color-ink: #ece6da;
+  --color-muted: #a9aea6;
+  --color-line: #2f3631;
+  --color-primary: #8fc7aa;
+  --color-primary-hover: #a9d6be;
+  --color-on-primary: #10221a;
+  --color-accent: #d8b062;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: $font-body;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: $font-display;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--color-primary);
+  text-underline-offset: 3px;
+
+  &:hover {
+    color: var(--color-primary-hover);
+  }
+}
+
+:focus-visible {
+  @include focus-ring;
+}
+
+.container {
+  @include container;
+}
+
+.section {
+  padding-block: $space-8;
+  border-top: 1px solid var(--color-line);
+
+  @include tablet {
+    padding-block: $space-9;
+  }
+
+  &__title {
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    margin-bottom: $space-3;
+  }
+
+  &__intro {
+    color: var(--color-muted);
+    max-width: $reading;
+    margin-bottom: $space-7;
+  }
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  padding: 0.7rem 1.2rem;
+  border-radius: $radius-sm;
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: 600 0.95rem/1 $font-body;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    border-color: var(--color-ink);
+    color: var(--color-ink);
+  }
+
+  &--primary {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-on-primary);
+
+    &:hover {
+      background: var(--color-primary-hover);
+      border-color: var(--color-primary-hover);
+      color: var(--color-on-primary);
+    }
+  }
+
+  &--small {
+    padding: 0.5rem 0.85rem;
+    font-size: 0.875rem;
+  }
+}
+
+.visually-hidden {
+  @include visually-hidden;
+}
+
+.skip-link {
+  position: absolute;
+  left: $space-4;
+  top: -100px;
+  z-index: 100;
+  padding: $space-2 $space-4;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-radius: $radius-sm;
+
+  &:focus {
+    top: $space-4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

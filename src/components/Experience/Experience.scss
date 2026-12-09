@@ -1,0 +1,106 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.experience {
+  &__current {
+    display: grid;
+    gap: $space-5;
+    margin-bottom: $space-8;
+
+    @include tablet {
+      grid-template-columns: 240px 1fr;
+      gap: $space-7;
+    }
+  }
+
+  &__role {
+    font-size: 1.5rem;
+  }
+
+  &__company {
+    font-weight: 600;
+    margin-top: $space-1;
+  }
+
+  &__when {
+    color: var(--color-muted);
+    font-size: 0.95rem;
+  }
+
+  &__intro {
+    font-size: 1.1rem;
+    margin-bottom: $space-2;
+  }
+
+  &__note {
+    color: var(--color-muted);
+    font-size: 0.95rem;
+    margin-bottom: $space-6;
+  }
+
+  &__highlights {
+    display: grid;
+    gap: $space-5;
+    margin: 0;
+
+    @include tablet {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  &__highlight {
+    padding-left: $space-4;
+    border-left: 3px solid var(--color-accent);
+
+    dt {
+      font-weight: 600;
+    }
+
+    dd {
+      margin: $space-1 0 0;
+      color: var(--color-muted);
+      font-size: 0.95rem;
+    }
+  }
+
+  &__earlier-title {
+    font-size: 1.35rem;
+    margin-bottom: $space-4;
+  }
+
+  &__earlier {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__earlier-item {
+    display: grid;
+    gap: $space-1;
+    padding-block: $space-4;
+    border-top: 1px solid var(--color-line);
+
+    @include tablet {
+      grid-template-columns: 240px 1fr;
+      gap: $space-7;
+    }
+  }
+
+  &__earlier-when {
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__earlier-role {
+    font-weight: 600;
+
+    span {
+      font-weight: 400;
+    }
+  }
+
+  &__earlier-text {
+    color: var(--color-muted);
+    font-size: 0.95rem;
+  }
+}

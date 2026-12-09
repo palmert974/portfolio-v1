@@ -1,0 +1,96 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.contact {
+  &__layout {
+    display: grid;
+    gap: $space-7;
+
+    @include desktop {
+      grid-template-columns: 1.1fr 1fr;
+      gap: $space-8;
+    }
+  }
+
+  &__lead {
+    font-size: 1.1rem;
+    max-width: 52ch;
+  }
+
+  &__subtitle {
+    font-size: 1.25rem;
+    margin: $space-6 0 $space-2;
+
+    &--form {
+      margin-top: 0;
+    }
+  }
+
+  &__muted {
+    color: var(--color-muted);
+    font-size: 0.95rem;
+  }
+
+  &__resumes {
+    list-style: none;
+    margin: $space-3 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-3;
+
+    span[aria-hidden] {
+      font-size: 0.75rem;
+      color: var(--color-muted);
+    }
+  }
+
+  &__refs {
+    list-style: none;
+    margin: 0 0 $space-2;
+    padding: 0;
+
+    li {
+      padding-block: $space-2;
+      border-bottom: 1px solid var(--color-line);
+    }
+
+    span {
+      color: var(--color-muted);
+      margin-left: $space-2;
+    }
+  }
+
+  &__form {
+    padding: $space-5;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: $radius;
+    box-shadow: var(--shadow);
+    align-self: start;
+  }
+
+  &__field {
+    display: grid;
+    gap: $space-1;
+    margin-bottom: $space-4;
+    font-weight: 600;
+    font-size: 0.9rem;
+
+    input,
+    textarea {
+      font: 400 1rem $font-body;
+      color: var(--color-ink);
+      background: var(--color-bg);
+      border: 1px solid var(--color-line);
+      border-radius: $radius-sm;
+      padding: 0.65rem 0.75rem;
+    }
+  }
+
+  &__status {
+    margin-top: $space-3;
+    color: var(--color-muted);
+    min-height: 1.5em;
+  }
+}

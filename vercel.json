@@ -1,5 +1,11 @@
 {
-  "framework": null,
-  "outputDirectory": "."
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/about.html", "destination": "/#about", "permanent": true },
+    { "source": "/projects.html", "destination": "/#work", "permanent": true },
+    { "source": "/contact.html", "destination": "/#contact", "permanent": true },
+    { "source": "/assets/Tamara-Palmer-Resume-2025.pdf", "destination": "/assets/Tamara-Palmer-Resume-Developer.pdf", "permanent": false }
+  ]
 }
-

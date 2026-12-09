@@ -1,0 +1,23 @@
+// Breakpoints (mobile-first: base styles are for phones)
+$bp-tablet: 768px;
+$bp-desktop: 1200px;
+
+// Type
+$font-display: "Fraunces", Georgia, "Times New Roman", serif;
+$font-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+
+// Spacing scale
+$space-1: 0.25rem;
+$space-2: 0.5rem;
+$space-3: 0.75rem;
+$space-4: 1rem;
+$space-5: 1.5rem;
+$space-6: 2rem;
+$space-7: 3rem;
+$space-8: 4.5rem;
+$space-9: 6rem;
+
+$radius-sm: 6px;
+$radius: 12px;
+$container: 1120px;
+$reading: 680px;

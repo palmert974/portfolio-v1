@@ -1,0 +1,80 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.hero {
+  padding-block: $space-7 $space-8;
+
+  @include desktop {
+    padding-block: $space-9;
+  }
+
+  &__inner {
+    display: grid;
+    gap: $space-7;
+
+    @include tablet {
+      grid-template-columns: 1.5fr 1fr;
+      align-items: center;
+      gap: $space-8;
+    }
+  }
+
+  &__hello {
+    font-family: $font-display;
+    font-style: italic;
+    font-size: 1.35rem;
+    color: var(--color-primary);
+    margin-bottom: $space-3;
+  }
+
+  &__title {
+    font-size: clamp(2.2rem, 5.4vw, 3.6rem);
+    margin-bottom: $space-5;
+    max-width: 16ch;
+  }
+
+  &__lead {
+    color: var(--color-muted);
+    font-size: 1.1rem;
+    max-width: 58ch;
+    margin-bottom: $space-4;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $space-3 $space-4;
+    margin-top: $space-6;
+  }
+
+  &__email {
+    font-weight: 500;
+  }
+
+  &__photo {
+    margin: 0;
+    order: -1;
+    max-width: 280px;
+
+    @include tablet {
+      order: 0;
+      max-width: none;
+    }
+
+    img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: $radius;
+      box-shadow: var(--shadow);
+    }
+  }
+
+  &__caption {
+    margin-top: $space-3;
+    font-size: 0.9rem;
+    color: var(--color-muted);
+  }
+}
