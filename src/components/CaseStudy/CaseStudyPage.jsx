@@ -6,7 +6,10 @@ export default function CaseStudyPage({ id }) {
   if (index === -1) {
     return (
       <div className="container case-page__missing">
-        <p>That project isn't here. <a href="#work">See all work</a></p>
+        <h1 className="case-page__missing-title">Hmm, that project isn't here.</h1>
+        <p>
+          It may have moved. <a href="#work">See all my work</a>
+        </p>
       </div>
     );
   }

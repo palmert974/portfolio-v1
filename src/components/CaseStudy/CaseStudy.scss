@@ -275,4 +275,9 @@
   &__missing {
     padding-block: $space-9;
   }
+
+  &__missing-title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: $space-3;
+  }
 }
