@@ -18,7 +18,7 @@ export default function Header() {
   return (
     <header className="header">
       <div className="header__inner container">
-        <a className="header__brand" href="#main">
+        <a className="header__brand" href="#top">
           Tamara Palmer
         </a>
 

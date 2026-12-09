@@ -16,10 +16,6 @@
     --case-tint: var(--tint-pink);
   }
 
-  & + & {
-    border-top: 1px dashed var(--color-line);
-  }
-
   @include tablet {
     padding-block: $space-8;
   }
@@ -70,21 +66,8 @@
     margin-bottom: $space-3;
   }
 
-  &__number {
-    display: inline-grid;
-    place-items: center;
-    width: 2.2rem;
-    height: 2.2rem;
-    border-radius: 50%;
-    font-family: $font-display;
-    font-size: 1rem;
-    font-weight: 700;
-    background: var(--case-color);
-    color: #fff;
-  }
-
   &__title {
-    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-size: clamp(2.1rem, 5vw, 3.1rem);
     margin-bottom: $space-3;
   }
 
@@ -243,5 +226,56 @@
       font-size: 0.875rem;
       color: var(--color-muted);
     }
+  }
+}
+
+// Page chrome around a single case study.
+.case-page {
+  padding-top: $space-6;
+
+  &__back {
+    display: inline-flex;
+    gap: $space-2;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  &__next {
+    --next: var(--color-gold);
+    display: grid;
+    gap: $space-1;
+    margin: $space-4 0 $space-8;
+    padding: $space-6;
+    border-radius: $radius;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-left: 6px solid var(--next);
+    color: var(--color-ink);
+    text-decoration: none;
+    transition: transform 0.2s ease;
+
+    &:hover {
+      color: var(--color-ink);
+      transform: translateX(4px);
+    }
+
+    &--teal { --next: var(--color-teal); }
+    &--pink { --next: var(--color-pink); }
+  }
+
+  &__next-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-muted);
+  }
+
+  &__next-title {
+    font-family: $font-display;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 600;
+  }
+
+  &__missing {
+    padding-block: $space-9;
   }
 }

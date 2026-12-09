@@ -1,18 +1,15 @@
 import AuditDemo from "../AuditDemo/AuditDemo.jsx";
 import "./CaseStudy.scss";
 
-export default function CaseStudy({ study, index }) {
+export default function CaseStudy({ study }) {
   const { id, color = "gold", tags = [], kicker, title, summary, result, meta, links, note, hero, gallery = [], sections, demo } = study;
 
   return (
     <article className={`case case--${color}`} id={`case-${id}`} aria-labelledby={`case-${id}-title`}>
       <div className="container">
         <header className="case__header">
-          <p className="case__kicker">
-            <span className="case__number">{String(index).padStart(2, "0")}</span>
-            {kicker}
-          </p>
-          <h3 className="case__title" id={`case-${id}-title`}>{title}</h3>
+          <p className="case__kicker">{kicker}</p>
+          <h1 className="case__title" id={`case-${id}-title`}>{title}</h1>
           <p className="case__summary">{summary}</p>
           {result && (
             <p className="case__result">
@@ -61,7 +58,7 @@ export default function CaseStudy({ study, index }) {
           <div className="case__sections">
             {sections.map((section) => (
               <section className="case__section" key={section.heading}>
-                <h4 className="case__section-title">{section.heading}</h4>
+                <h2 className="case__section-title">{section.heading}</h2>
                 {section.body && <p className="case__text">{section.body}</p>}
                 {section.list && (
                   <ul className="case__list">

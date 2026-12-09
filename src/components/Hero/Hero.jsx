@@ -3,7 +3,7 @@ import "./Hero.scss";
 
 export default function Hero() {
   return (
-    <section className="hero" aria-labelledby="hero-title">
+    <section className="hero" id="top" aria-labelledby="hero-title">
       <div className="hero__inner container">
         <div className="hero__text">
           <p className="hero__hello">Hi, I'm Tamara.</p>

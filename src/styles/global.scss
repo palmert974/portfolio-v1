@@ -191,6 +191,10 @@ a {
   }
 }
 
+main:focus {
+  outline: none;
+}
+
 .visually-hidden {
   @include visually-hidden;
 }

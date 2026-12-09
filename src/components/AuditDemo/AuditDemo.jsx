@@ -205,7 +205,7 @@ export default function AuditDemo() {
                 <span className="audit__avatar" aria-hidden="true">
                   {selected.name.split(" ").map((n) => n[0]).join("")}
                 </span>
-                <h4 className="audit__detail-title">{selected.name}</h4>
+                <p className="audit__detail-title">{selected.name}</p>
               </div>
               <p className="audit__detail-sub">
                 {selected.id} · {selected.department} · {selected.office}

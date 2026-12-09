@@ -13,6 +13,8 @@ export const resume = "/assets/Tamara-Palmer-Resume.pdf";
 export const caseStudies = [
   {
     id: "audit",
+    card: "/assets/audit-demo.jpg",
+    teaser: "A read-only screen I built at AAA that shows which travel agents hold which reservation-system access, rebuilt here with made-up data so you can try it.",
     color: "teal",
     tags: ["React", "SCSS", "SQL Server", "C# .NET Web API", "Angular"],
     kicker: "Work project · rebuilt as a public demo",
@@ -57,6 +59,8 @@ export const caseStudies = [
   },
   {
     id: "discoverus",
+    card: "/assets/discoverus-showcase.jpg",
+    teaser: "My BrainStation capstone: a full-stack platform for discovering unsigned artists, with curated playlists and a submission flow.",
     color: "pink",
     tags: ["React", "Redux", "Node.js", "Express", "Spotify API", "SASS"],
     kicker: "BrainStation capstone · full-stack",
@@ -94,6 +98,8 @@ export const caseStudies = [
   },
   {
     id: "planted",
+    card: "/assets/planted-home.jpg",
+    teaser: "A custom Shopify theme for a Dallas textured-hair studio, built from a reference layout with the client's own brand.",
     color: "gold",
     tags: ["Shopify Liquid", "Tailwind CSS", "JavaScript", "Swiper", "Cloudflare DNS"],
     kicker: "Freelance client · Shopify",
