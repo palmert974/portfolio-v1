@@ -1,82 +1,87 @@
-import { useEffect, useState } from "react";
 import { contact, resume, places } from "../../data/content.js";
 import { GitHubIcon, LinkedInIcon, MailIcon } from "../Icons/Icons.jsx";
 import "./Hero.scss";
 
-const ROLES = ["web apps", "dashboards", "data pipelines", "APIs"];
-
-// Cycles the highlighted word in the tagline. Stays on the first word for reduced motion.
-function useRotatingWord(words, delay = 2600) {
-  const [index, setIndex] = useState(0);
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-    const timer = setInterval(() => setIndex((i) => (i + 1) % words.length), delay);
-    return () => clearInterval(timer);
-  }, [words, delay]);
-  return words[index];
-}
+const SQL_LINES = [
+  "SELECT TicketNum, Status, *",
+  "FROM Bookings",
+  "WHERE Status = 'Quoted';",
+  "-- 0 rows: fixed",
+  "EXEC sp_help Bookings;",
+  "BEGIN TRAN; ... ROLLBACK;",
+  "-- want 0, got 0",
+];
+const CODE_LINES = [
+  "<AccessAudit",
+  "  profiles={rows}",
+  "  onView={open} />",
+  "const [sort, setSort] =",
+  "  useState('name');",
+  "export default App;",
+  "git commit -m 'ship'",
+];
 
 export default function Hero() {
-  const word = useRotatingWord(ROLES);
-
   return (
     <>
       <section className="hero" id="top" aria-labelledby="hero-title">
         <div className="hero__glow hero__glow--gold" aria-hidden="true" />
         <div className="hero__glow hero__glow--pink" aria-hidden="true" />
+        <pre className="hero__code hero__code--left" aria-hidden="true">{SQL_LINES.join("\n")}</pre>
+        <pre className="hero__code hero__code--right" aria-hidden="true">{CODE_LINES.join("\n")}</pre>
 
         <div className="hero__inner container">
-          <figure className="hero__portrait">
-            <span className="hero__ring" aria-hidden="true" />
-            <img
-              src="/assets/headshot-2026.jpg"
-              alt="Tamara Palmer smiling in a black top"
-              width="893"
-              height="1250"
-              fetchpriority="high"
-            />
-          </figure>
+          <h1 className="hero__hello hero__step hero__step--1" id="hero-title">
+            Hi, I'm Tamara Palmer
+          </h1>
 
-          <div className="hero__text">
-            <p className="hero__hello hero__step hero__step--1">Hi, I'm</p>
-            <h1 className="hero__title" id="hero-title">
-              <span className="hero__word hero__word--1">Tamara</span>{" "}
-              <span className="hero__word hero__word--2">Palmer</span>
-            </h1>
-            <p className="hero__role hero__step hero__step--2">Front-end and full-stack developer</p>
-            <p className="hero__tagline hero__step hero__step--3">
-              I build{" "}
-              <span className="hero__rotator" aria-live="polite">
-                <span className="hero__rotator-word" key={word}>
-                  {word}
-                </span>
-              </span>{" "}
-              and the data behind them.
-            </p>
-
-            <div className="hero__actions hero__step hero__step--4">
-              <a className="hero__button hero__button--primary" href="#work">See my work</a>
-              <a className="hero__button" href={resume} target="_blank" rel="noreferrer">Download resume</a>
+          <div className="hero__split">
+            <div className="hero__side hero__side--left">
+              <p className="hero__big">analyst.</p>
+              <p className="hero__side-text">I find what's broken: QA, SQL, data and root cause.</p>
             </div>
 
-            <ul className="hero__social hero__step hero__step--5" aria-label="Find me online">
-              <li>
-                <a href={contact.github} target="_blank" rel="noreferrer" aria-label="GitHub">
-                  <GitHubIcon />
-                </a>
-              </li>
-              <li>
-                <a href={contact.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
-                  <LinkedInIcon />
-                </a>
-              </li>
-              <li>
-                <a href={`mailto:${contact.email}`} aria-label={`Email ${contact.email}`}>
-                  <MailIcon />
-                </a>
-              </li>
-            </ul>
+            <figure className="hero__portrait">
+              <span className="hero__ring" aria-hidden="true" />
+              <img
+                src="/assets/headshot-2026.jpg"
+                alt="Tamara Palmer smiling in a black top"
+                width="893"
+                height="1250"
+                fetchpriority="high"
+              />
+            </figure>
+
+            <div className="hero__side hero__side--right">
+              <p className="hero__big">&lt;developer&gt;</p>
+              <p className="hero__side-text">I build what's next: React, Angular, C# and .NET.</p>
+            </div>
           </div>
+
+          <p className="hero__hook hero__step hero__step--3">From finding the bugs to fixing them.</p>
+
+          <div className="hero__actions hero__step hero__step--4">
+            <a className="hero__button hero__button--primary" href="#work">See my work</a>
+            <a className="hero__button" href={resume} target="_blank" rel="noreferrer">Download resume</a>
+          </div>
+
+          <ul className="hero__social hero__step hero__step--5" aria-label="Find me online">
+            <li>
+              <a href={contact.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+                <GitHubIcon />
+              </a>
+            </li>
+            <li>
+              <a href={contact.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+                <LinkedInIcon />
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${contact.email}`} aria-label={`Email ${contact.email}`}>
+                <MailIcon />
+              </a>
+            </li>
+          </ul>
         </div>
 
         <a className="hero__scroll" href="#intro" aria-label="Scroll to learn more">

@@ -341,3 +341,25 @@ export const recognition = [
   "Dean's List, Northeastern University",
   "AWS IT and Google UX Design certificates",
 ];
+
+// Personal side of the About section, in my own words.
+export const partAnalyst = ["Quality assurance", "SQL and data checks", "Root cause analysis", "UAT test scripts", "Tableau reports", "Asking \"what if?\""];
+export const partDeveloper = ["React and Angular", "C# and .NET Web APIs", "SQL Server and SSIS", "Python automation", "Responsive SCSS", "Shipping it"];
+
+export const randomFacts = [
+  "Music is always on while I code.",
+  "I love to travel and see new places.",
+  "Family time is my favorite time.",
+  "I can sing, and I'll prove it at karaoke.",
+  "I'm a good cook. Ask my family.",
+  "Detroit raised, with Jamaican roots.",
+];
+
+// Playful chart: level out of 100.
+export const funSkills = [
+  { label: "SQL", level: 95, color: "teal" },
+  { label: "Singing", level: 90, color: "pink" },
+  { label: "Cooking", level: 92, color: "gold" },
+  { label: "React", level: 85, color: "blue" },
+  { label: "Travel", level: 88, color: "green" },
+];

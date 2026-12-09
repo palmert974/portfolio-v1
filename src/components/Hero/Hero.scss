@@ -49,16 +49,120 @@
 
   &__inner {
     display: grid;
-    gap: $space-6;
     justify-items: center;
     text-align: center;
+    gap: $space-4;
+  }
+
+  // Faded code on each side: SQL for the analyst, components for the developer.
+  &__code {
+    position: absolute;
+    z-index: -1;
+    top: 18%;
+    margin: 0;
+    font: 500 clamp(0.75rem, 1.2vw, 1rem) / 1.9 ui-monospace, Consolas, monospace;
+    color: var(--hero-ink);
+    opacity: 0.1;
+    white-space: pre;
+    pointer-events: none;
+    display: none;
 
     @include desktop {
-      grid-template-columns: auto 1fr;
-      justify-items: start;
-      text-align: left;
-      gap: $space-9;
-      align-items: center;
+      display: block;
+    }
+
+    &--left { left: 3%; }
+    &--right { right: 3%; text-align: right; }
+  }
+
+  &__hello {
+    font-family: $font-display;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+    color: var(--hero-gold);
+    letter-spacing: 0;
+    margin: 0;
+  }
+
+  // analyst. | photo | <developer>; hovering one side brings it forward.
+  &__split {
+    display: grid;
+    gap: $space-4;
+    align-items: center;
+    justify-items: center;
+    width: 100%;
+
+    @include desktop {
+      grid-template-columns: 1fr auto 1fr;
+      gap: $space-6;
+    }
+  }
+
+  &__side {
+    display: grid;
+    gap: $space-2;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+    &--left {
+      animation-delay: 0.5s;
+
+      @include desktop {
+        justify-self: end;
+        text-align: right;
+      }
+    }
+
+    &--right {
+      animation-delay: 0.65s;
+
+      @include desktop {
+        justify-self: start;
+        text-align: left;
+      }
+    }
+  }
+
+  &__split:has(&__side--left:hover) &__side--right,
+  &__split:has(&__side--right:hover) &__side--left {
+    opacity: 0.35;
+  }
+
+  &__side:hover {
+    transform: scale(1.05);
+  }
+
+  &__big {
+    font-family: $font-display;
+    font-weight: 700;
+    font-size: clamp(2.6rem, 6.5vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--hero-ink);
+  }
+
+  &__side--right &__big {
+    font-family: ui-monospace, Consolas, monospace;
+    font-weight: 700;
+    font-size: clamp(2.1rem, 5vw, 3.8rem);
+    letter-spacing: -0.04em;
+    color: var(--hero-gold);
+  }
+
+  &__side-text {
+    max-width: 30ch;
+    font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+    color: var(--hero-muted);
+
+    @include desktop {
+      justify-self: inherit;
+    }
+  }
+
+  &__side--left &__side-text {
+    @include desktop {
+      margin-left: auto;
     }
   }
 
@@ -66,12 +170,13 @@
   &__portrait {
     position: relative;
     margin: 0;
-    width: min(62vw, 260px);
+    width: min(60vw, 240px);
     aspect-ratio: 1;
     animation: portrait-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    transition: transform 0.35s ease;
 
     @include desktop {
-      width: 380px;
+      width: 340px;
     }
 
     img {
@@ -86,6 +191,14 @@
     }
   }
 
+  &__split:has(&__side--left:hover) &__portrait {
+    transform: rotate(-4deg) translateX(-8px);
+  }
+
+  &__split:has(&__side--right:hover) &__portrait {
+    transform: rotate(4deg) translateX(8px);
+  }
+
   &__ring {
     position: absolute;
     inset: -14px;
@@ -94,53 +207,11 @@
     animation: ring-draw 1.1s 0.3s ease-out both, ring-spin 18s linear 1.4s infinite;
   }
 
-  &__hello {
+  &__hook {
     font-family: $font-display;
-    font-style: italic;
     font-size: clamp(1.2rem, 2.4vw, 1.6rem);
-    color: var(--hero-gold);
-    margin-bottom: $space-1;
-  }
-
-  &__title {
-    font-size: clamp(3rem, 9vw, 6rem);
-    line-height: 1;
-    letter-spacing: -0.03em;
     color: var(--hero-ink);
-    margin-bottom: $space-4;
-  }
-
-  // Name rises in word by word.
-  &__word {
-    display: inline-block;
-    animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-
-    &--1 { animation-delay: 0.45s; }
-    &--2 { animation-delay: 0.6s; }
-  }
-
-  &__role {
-    font-size: clamp(1.1rem, 2.2vw, 1.4rem);
-    font-weight: 600;
-    color: var(--hero-ink);
-    margin-bottom: $space-2;
-  }
-
-  &__tagline {
-    font-size: clamp(1.05rem, 2vw, 1.25rem);
-    color: var(--hero-muted);
-    margin-bottom: $space-6;
-  }
-
-  &__rotator {
-    display: inline-block;
-    color: var(--hero-gold);
-    font-weight: 600;
-  }
-
-  &__rotator-word {
-    display: inline-block;
-    animation: word-swap 0.5s ease-out both;
+    margin-top: $space-2;
   }
 
   // Remaining lines appear one after another.
@@ -148,7 +219,6 @@
     animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 
     &--1 { animation-delay: 0.35s; }
-    &--2 { animation-delay: 0.8s; }
     &--3 { animation-delay: 0.95s; }
     &--4 { animation-delay: 1.1s; }
     &--5 { animation-delay: 1.25s; }
@@ -159,11 +229,7 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: $space-3;
-    margin-bottom: $space-5;
-
-    @include desktop {
-      justify-content: flex-start;
-    }
+    margin-bottom: $space-4;
   }
 
   &__button {
@@ -203,10 +269,6 @@
     margin: 0;
     padding: 0;
 
-    @include desktop {
-      justify-content: flex-start;
-    }
-
     a {
       display: grid;
       place-items: center;
@@ -226,6 +288,12 @@
   }
 
   &__scroll {
+    display: none !important;
+
+    @include desktop {
+      display: grid !important;
+    }
+
     position: absolute;
     z-index: 1;
     left: 50%;

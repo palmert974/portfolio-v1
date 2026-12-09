@@ -1,5 +1,5 @@
 import Highlights from "../Highlights/Highlights.jsx";
-import { journey, recognition } from "../../data/content.js";
+import { journey, recognition, partAnalyst, partDeveloper, randomFacts, funSkills } from "../../data/content.js";
 import "./About.scss";
 
 export default function About() {
@@ -45,6 +45,55 @@ export default function About() {
                 <li key={item}>{item}</li>
               ))}
             </ul>
+          </div>
+        </div>
+
+        <div className="fun">
+          <div className="fun__parts">
+            <div className="fun__part">
+              <h3 className="fun__title">Part analyst</h3>
+              <ul>
+                {partAnalyst.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="fun__pie" aria-hidden="true">
+              <span className="fun__pie-label fun__pie-label--a">Analyst</span>
+              <span className="fun__pie-label fun__pie-label--d">Developer</span>
+            </div>
+            <div className="fun__part fun__part--dev">
+              <h3 className="fun__title">Part developer</h3>
+              <ul>
+                {partDeveloper.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="fun__row">
+            <div className="fun__card">
+              <h3 className="fun__title">Random facts</h3>
+              <ul className="fun__facts">
+                {randomFacts.map((f) => (
+                  <li key={f}>{f}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="fun__card">
+              <h3 className="fun__title">My skills (honestly)</h3>
+              <ul className="fun__chart">
+                {funSkills.map((s) => (
+                  <li key={s.label} className={`fun__bar fun__bar--${s.color}`} style={{ "--level": `${s.level}%` }}>
+                    <span className="fun__bar-fill">
+                      <strong>{s.level}%</strong>
+                    </span>
+                    <span className="fun__bar-label">{s.label}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>
