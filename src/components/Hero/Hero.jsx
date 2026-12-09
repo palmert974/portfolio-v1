@@ -20,6 +20,12 @@ export default function Hero() {
             I'm looking for my next role as a front-end or full-stack developer, and I'm open to data and QA
             engineering roles too.
           </p>
+          <p className="hero__stack-label">Core stack</p>
+          <ul className="hero__stack">
+            {["React", "Angular", "TypeScript", "C# / .NET", "SQL Server", "SSIS", "Python", "Tableau"].map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
           <div className="hero__actions">
             <a className="button button--primary" href="#work">See my work</a>
             <a className="button" href="#resume">Get my resume</a>

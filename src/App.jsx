@@ -5,6 +5,7 @@ import MoreProjects from "./components/MoreProjects/MoreProjects.jsx";
 import Experience from "./components/Experience/Experience.jsx";
 import About from "./components/About/About.jsx";
 import Skills from "./components/Skills/Skills.jsx";
+import Analysis from "./components/Analysis/Analysis.jsx";
 import Contact from "./components/Contact/Contact.jsx";
 import Footer from "./components/Footer/Footer.jsx";
 import { caseStudies } from "./data/content.js";
@@ -30,8 +31,9 @@ export default function App() {
         </section>
         <MoreProjects />
         <Experience />
-        <About />
+        <Analysis />
         <Skills />
+        <About />
         <Contact />
       </main>
       <Footer />

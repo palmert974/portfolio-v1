@@ -5,6 +5,7 @@ import "./Header.scss";
 const LINKS = [
   ["Work", "#work"],
   ["Experience", "#experience"],
+  ["Skills", "#skills"],
   ["About", "#about"],
   ["Contact", "#contact"],
 ];

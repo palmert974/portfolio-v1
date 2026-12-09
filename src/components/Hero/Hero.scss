@@ -52,6 +52,31 @@
     margin-bottom: $space-4;
   }
 
+  &__stack-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-muted);
+    margin-top: $space-5;
+  }
+
+  &__stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+    list-style: none;
+    margin: $space-2 0 0;
+    padding: 0;
+
+    li {
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: var(--tint-green);
+      color: var(--color-primary);
+    }
+  }
+
   &__actions {
     display: flex;
     flex-wrap: wrap;

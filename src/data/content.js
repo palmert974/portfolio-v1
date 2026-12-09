@@ -248,13 +248,37 @@ export const highlights = [
   { src: "/assets/Global.jpeg", alt: "Northeastern Global Recreation Ambassador profile card", title: "Global Recreation Ambassador", text: "Represented Northeastern's Miami campus. Also AmeriCorps and Habitat for Humanity." },
 ];
 
-export const skills = [
-  ["Front-end", "React, Angular, TypeScript, JavaScript, HTML, SCSS / BEM, responsive and accessible UI"],
-  ["Back-end", "C#, ASP.NET Core Web API, ASP.NET WebForms, Node.js, Express"],
-  ["Data", "SQL Server, T-SQL stored procedures, SSIS, Python, pandas, Tableau"],
-  ["Testing", "Jasmine / Karma, SQL test scripts with rollback, UAT, Swagger"],
-  ["DevOps and security", "Git, GitHub pull requests, change requests, Control-M, Snyk, Splunk, AWS"],
-  ["AI tools", "GitHub Copilot agent mode, Claude Code, used with code review and tests"],
+// Languages used in 2025-2026, each with where it was used (proof over a bare list).
+export const languages = [
+  { name: "T-SQL", color: "teal", use: "Stored procedures, views, reconciliation, data fixes and query tuning on SQL Server" },
+  { name: "C#", color: "blue", use: ".NET Web API endpoints and ASP.NET WebForms booking screens" },
+  { name: "TypeScript", color: "blue", use: "Angular search, detail and history screens with unit tests" },
+  { name: "JavaScript", color: "gold", use: "React apps, this portfolio and Shopify theme behavior" },
+  { name: "Python", color: "green", use: "Daily booking data job, test runners and data checks" },
+  { name: "SCSS / CSS", color: "pink", use: "BEM, mobile-first layouts and theming" },
+  { name: "HTML", color: "pink", use: "Semantic, accessible markup" },
+  { name: "Liquid", color: "gold", use: "Custom Shopify theme sections" },
+];
+
+export const stack = [
+  ["Front-end", ["React", "Angular", "TypeScript", "SCSS / BEM", "Responsive design", "Accessibility", "Vite"]],
+  ["Back-end", ["C#", ".NET Web API", "ASP.NET WebForms", "ASP.NET Core MVC", "Entity Framework", "Node.js", "Express", "REST APIs"]],
+  ["Data and ETL", ["SQL Server", "T-SQL", "Stored procedures", "SSIS", "Python", "pandas", "Excel", "Data reconciliation", "Query tuning"]],
+  ["Reporting", ["Tableau Desktop", "Tableau Cloud", "Excel", "SharePoint", "draw.io diagrams"]],
+  ["Testing and QA", ["Jasmine / Karma", "Rolled-back SQL test scripts", "UAT", "Regression testing", "Swagger"]],
+  ["DevOps and security", ["Git", "GitHub pull requests", "Change requests (BMC Helix)", "Control-M", "IIS", "Snyk", "Nexus", "CyberArk", "Splunk"]],
+  ["Cloud and AI", ["AWS", "Amazon Bedrock", "Vercel", "GitHub Copilot", "Claude Code"]],
+  ["Work tools", ["Jira", "Confluence", "ServiceNow", "Salesforce", "Sabre", "Visual Studio 2022", "VS Code", "SSMS"]],
+];
+
+// Analysis and investigation work at AAA, stated with the numbers behind it.
+export const analysis = [
+  { figure: "3 systems", title: "Booking reconciliation", color: "teal", text: "Compared airline bookings across the reservation system, the booking platform and accounting, then sorted about 16,800 records into reconciled, portal-only and missing." },
+  { figure: "379", title: "Commission root cause", color: "pink", text: "Followed a 19-step query trail across eight stored procedures and found four separate causes behind orphan commission records worth about $168K." },
+  { figure: "49%", title: "Report performance", color: "gold", text: "Timed a 16-minute report row by row, found a function running once per row, ruled out index changes and partnered on a rewrite that cut the runtime 49% in testing." },
+  { figure: "22,871", title: "Data validation", color: "blue", text: "Checked every cancelled airline booking after a system migration and confirmed the data was flowing correctly, so no fix was needed." },
+  { figure: "269 of 407", title: "Impact sizing", color: "green", text: "Measured how many commissions an office merge routed to the wrong branch so the business could size the fix before any code changed." },
+  { figure: "Tableau", title: "Reporting", color: "teal", text: "Built and updated Tableau reports and rebuilt a data source with a bad join, proving the fix with row counts before publishing." },
 ];
 
 export const recognition = [

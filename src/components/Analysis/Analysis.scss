@@ -1,0 +1,54 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.analysis {
+  &__grid {
+    display: grid;
+    gap: $space-4;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    @include tablet {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include desktop {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__card {
+    --card: var(--color-primary);
+    padding: $space-5;
+    border-radius: $radius;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-left: 5px solid var(--card);
+
+    &--teal { --card: var(--color-teal); }
+    &--pink { --card: var(--color-pink); }
+    &--gold { --card: #b07a07; }
+    &--blue { --card: var(--color-blue); }
+    &--green { --card: var(--color-primary); }
+  }
+
+  &__figure {
+    font-family: $font-display;
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--card);
+    margin-bottom: $space-2;
+  }
+
+  &__title {
+    font-size: 1.15rem;
+    margin-bottom: $space-2;
+  }
+
+  &__text {
+    color: var(--color-muted);
+    font-size: 0.95rem;
+  }
+}
