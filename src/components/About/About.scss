@@ -17,24 +17,6 @@
     min-width: 0;
   }
 
-  &__subtitle {
-    font-size: 1.25rem;
-    margin: $space-6 0 $space-3;
-  }
-
-  &__recognition {
-    margin: 0;
-    padding-left: 1.2rem;
-    color: var(--color-muted);
-
-    li + li {
-      margin-top: $space-1;
-    }
-
-    li::marker {
-      color: var(--color-accent);
-    }
-  }
 }
 
 // Career path drawn like a transit line: year, station dot, stop name.

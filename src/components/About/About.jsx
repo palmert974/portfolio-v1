@@ -1,5 +1,5 @@
 import Highlights from "../Highlights/Highlights.jsx";
-import { journey, recognition, partAnalyst, partDeveloper, randomFacts, funSkills } from "../../data/content.js";
+import { journey, partAnalyst, partDeveloper, randomFacts, funSkills } from "../../data/content.js";
 import "./About.scss";
 
 export default function About() {
@@ -39,12 +39,6 @@ export default function About() {
 
           <div className="about__side">
             <Highlights />
-            <h3 className="about__subtitle">Recognition</h3>
-            <ul className="about__recognition">
-              {recognition.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
           </div>
         </div>
 

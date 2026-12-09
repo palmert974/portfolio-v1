@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { highlights } from "../../data/content.js";
+import { highlights as photos, recognition } from "../../data/content.js";
 import "./Highlights.scss";
 
 // Photo slideshow built on CSS scroll-snap, so swiping works natively on phones.
+// Photos plus one closing slide listing awards.
+const highlights = [...photos, { src: "recognition", title: "Recognition", recognition: true }];
+
 export default function Highlights() {
   const trackRef = useRef(null);
   const [index, setIndex] = useState(0);
@@ -56,20 +59,30 @@ export default function Highlights() {
             aria-roledescription="slide"
             aria-label={`${i + 1} of ${highlights.length}`}
           >
-            <div className="slides__media" style={{ "--img": `url("${h.src}")` }}>
-              <img src={h.src} alt={h.alt} loading={i === 0 ? "eager" : "lazy"} />
-            </div>
-            <figcaption className="slides__caption">
-              <h3 className="slides__title">{h.title}</h3>
-              <p className="slides__text">
-                {h.text}{" "}
-                {h.link && (
-                  <a href={h.link.href} target="_blank" rel="noreferrer">
-                    {h.link.label}
-                  </a>
-                )}
-              </p>
-            </figcaption>
+            {h.recognition ? (
+              <div className="slides__media slides__media--awards">
+                <div className="slides__awards">
+                  <p className="slides__awards-title">Recognition</p>
+                  <ul>
+                    {recognition.map((r) => (
+                      <li key={r}>{r}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ) : (
+              <div className="slides__media" style={{ "--img": `url("${h.src}")` }}>
+                <img src={h.src} alt={h.alt} loading={i === 0 ? "eager" : "lazy"} />
+                <figcaption className="slides__caption">
+                  {h.title}
+                  {h.link && (
+                    <a className="slides__caption-link" href={h.link.href} target="_blank" rel="noreferrer">
+                      Read the story ↗
+                    </a>
+                  )}
+                </figcaption>
+              </div>
+            )}
           </figure>
         ))}
       </div>
