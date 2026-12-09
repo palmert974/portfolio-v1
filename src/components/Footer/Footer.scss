@@ -2,9 +2,14 @@
 @use "../../styles/mixins" as *;
 
 .footer {
-  border-top: 1px solid var(--color-line);
+  border-top: 1px solid rgba(246, 241, 232, 0.16);
   padding-block: $space-6;
-  color: var(--color-muted);
+  background: #0b2018;
+  color: #c2d0c6;
+
+  a {
+    color: #f4c25a;
+  }
   font-size: 0.9rem;
 
   &__inner {

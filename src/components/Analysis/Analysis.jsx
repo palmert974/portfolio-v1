@@ -3,7 +3,7 @@ import "./Analysis.scss";
 
 export default function Analysis() {
   return (
-    <section className="section analysis" id="analysis" aria-labelledby="analysis-title">
+    <section className="section section--dark analysis" id="analysis" aria-labelledby="analysis-title">
       <div className="container">
         <h2 className="section__title" id="analysis-title">Analysis work</h2>
         <p className="section__intro">

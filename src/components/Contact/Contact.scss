@@ -12,6 +12,10 @@
     }
   }
 
+  &__title {
+    font-size: clamp(2.4rem, 6vw, 4rem);
+  }
+
   &__lead {
     font-size: 1.1rem;
     max-width: 52ch;

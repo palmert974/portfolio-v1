@@ -82,6 +82,9 @@ export default function Hero() {
         <a className="hero__scroll" href="#intro" aria-label="Scroll to learn more">
           <span aria-hidden="true">↓</span>
         </a>
+        <svg className="hero__curve" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 80V40C240 0 480 0 720 30s480 50 720 10v40z" />
+        </svg>
       </section>
 
       <section className="intro" id="intro" aria-label="About me in brief">

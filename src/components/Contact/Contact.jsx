@@ -24,10 +24,10 @@ export default function Contact() {
   };
 
   return (
-    <section className="section contact" id="contact" aria-labelledby="contact-title">
+    <section className="section section--dark contact" id="contact" aria-labelledby="contact-title">
       <div className="container contact__layout">
         <div>
-          <h2 className="section__title" id="contact-title">Let's talk</h2>
+          <h2 className="section__title contact__title" id="contact-title">Let's build something.</h2>
           <p className="contact__lead">
             The fastest way to reach me is email: <a href={`mailto:${contact.email}`}>{contact.email}</a>. I'm also on{" "}
             <a href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn</a> and{" "}

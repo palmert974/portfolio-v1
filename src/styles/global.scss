@@ -160,6 +160,31 @@ a {
   }
 }
 
+// Deep green band, same palette as the first screen, in both themes.
+.section--dark {
+  --color-bg: #0f2a20;
+  --color-surface: #163527;
+  --color-surface-alt: #1c4031;
+  --color-ink: #f6f1e8;
+  --color-muted: #c2d0c6;
+  --color-line: rgba(246, 241, 232, 0.16);
+  --color-primary: #e8ad2c;
+  --color-primary-hover: #f4c25a;
+  --color-on-primary: #1d1607;
+  --color-link: #f4c25a;
+  --text-gold: #f0bb4a;
+  --text-pink: #f59ab3;
+  --text-teal: #74d6d1;
+  --text-blue: #a9c1f5;
+  --color-pink: #f07a9a;
+  --color-teal: #5cc8c3;
+  --color-blue: #8eabf0;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.25);
+  background: radial-gradient(90% 70% at 100% 0%, #17402f 0%, #0f2a20 60%);
+  color: var(--color-ink);
+  border-top: 0;
+}
+
 .button {
   display: inline-flex;
   align-items: center;
