@@ -17,6 +17,8 @@ export const resumes = [
 export const caseStudies = [
   {
     id: "planted",
+    color: "gold",
+    tags: ["Shopify Liquid", "Tailwind CSS", "JavaScript", "Swiper", "Cloudflare DNS"],
     kicker: "Freelance client · Shopify",
     title: "Planted Hair Concepts",
     summary:
@@ -24,7 +26,6 @@ export const caseStudies = [
     meta: [
       ["Role", "Solo developer"],
       ["When", "2026"],
-      ["Stack", "Shopify Liquid, Tailwind CSS, JavaScript, Swiper, Shopify CLI"],
     ],
     links: [],
     note: "The store is in private preview before launch. I'm happy to walk through it on a call.",
@@ -62,6 +63,8 @@ export const caseStudies = [
   },
   {
     id: "audit",
+    color: "teal",
+    tags: ["React", "SCSS", "SQL Server", "C# .NET Web API", "Angular"],
     kicker: "Work project · rebuilt as a public demo",
     title: "Agent Access Audit",
     summary:
@@ -103,6 +106,8 @@ export const caseStudies = [
   },
   {
     id: "discoverus",
+    color: "pink",
+    tags: ["React", "Redux", "Node.js", "Express", "Spotify API", "SASS"],
     kicker: "BrainStation capstone · full-stack",
     title: "DiscoverUs",
     summary:
@@ -110,7 +115,6 @@ export const caseStudies = [
     meta: [
       ["Role", "Solo developer"],
       ["When", "2023"],
-      ["Stack", "React, Redux, Node.js, Express, Spotify API, SASS"],
     ],
     links: [
       { label: "Live demo", href: "https://discoverous.vercel.app" },
@@ -143,6 +147,7 @@ export const moreProjects = [
   {
     title: "Sonic Wave",
     tag: "Hackathon winner",
+    color: "gold",
     text: "Music guessing game built in 48 hours with a partner on the iTunes Search API.",
     stack: "React, React Router, SCSS",
     img: "/assets/cover-sonicwave.jpg",
@@ -154,6 +159,7 @@ export const moreProjects = [
   {
     title: "TheRewind",
     tag: "Back-end",
+    color: "blue",
     text: "Movie review site with secure login, star ratings and owner-only edits.",
     stack: "C#, ASP.NET Core MVC, Entity Framework, MySQL",
     img: "/assets/cover-therewind.jpg",
@@ -162,6 +168,7 @@ export const moreProjects = [
   {
     title: "iTunes ETL Pipeline",
     tag: "Data",
+    color: "teal",
     text: "Extracts music data for five genres, cleans it with pandas and loads it into SQLite.",
     stack: "Python, pandas, SQLite",
     img: "/assets/cover-itunes-etl.jpg",
@@ -170,6 +177,7 @@ export const moreProjects = [
   {
     title: "TuneTracker",
     tag: "Front-end",
+    color: "pink",
     text: "Music library tracker with add, favorite, filter and delete.",
     stack: "React, Vite",
     img: "/assets/cover-tunetracker.jpg",
@@ -181,6 +189,7 @@ export const moreProjects = [
   {
     title: "BandSite",
     tag: "Front-end",
+    color: "pink",
     text: "Responsive multi-page site built from a design comp, with a live comment form.",
     stack: "HTML, SCSS, JavaScript",
     img: "/assets/cover-bandsite.jpg",
@@ -217,14 +226,14 @@ export const earlierRoles = [
 
 // Stops on the route map in the About section.
 export const journey = [
-  { year: "Roots", place: "Detroit and Jamaica", text: "Where I'm from." },
-  { year: "2015", place: "Amazon", text: "Technical support. Learned to solve problems fast." },
-  { year: "2019", place: "Verizon", text: "Business clients and incident tickets." },
-  { year: "2021", place: "Mortgage quality", text: "Underwriting, then 99.8% accuracy in QA." },
-  { year: "2023", place: "BrainStation", text: "Software engineering bootcamp. Chase Scholarship." },
-  { year: "2024", place: "Northeastern", text: "B.S. in IT. One of the Miami campus's first graduates." },
-  { year: "2025", place: "WOS cohort", text: "Selected for a developer training cohort." },
-  { year: "Now", place: "AAA Travel IT", text: "Building the systems behind a travel platform." },
+  { color: "gold", year: "Roots", place: "Detroit and Jamaica", text: "Where I'm from." },
+  { color: "blue", year: "2015", place: "Amazon", text: "Technical support. Learned to solve problems fast." },
+  { color: "blue", year: "2019", place: "Verizon", text: "Business clients and incident tickets." },
+  { color: "pink", year: "2021", place: "Mortgage quality", text: "Underwriting, then 99.8% accuracy in QA." },
+  { color: "teal", year: "2023", place: "BrainStation", text: "Software engineering bootcamp. Chase Scholarship." },
+  { color: "teal", year: "2024", place: "Northeastern", text: "B.S. in IT. One of the Miami campus's first graduates." },
+  { color: "teal", year: "2025", place: "WOS cohort", text: "Selected for a developer training cohort." },
+  { color: "green", year: "Now", place: "AAA Travel IT", text: "Building the systems behind a travel platform." },
 ];
 
 export const highlights = [

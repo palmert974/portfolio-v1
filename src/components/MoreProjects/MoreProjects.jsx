@@ -13,7 +13,7 @@ export default function MoreProjects() {
               <img className="more__thumb" src={p.img} alt="" loading="lazy" width="320" height="200" />
               <div className="more__text">
                 <h3 className="more__title">
-                  {p.title} <span className="more__tag">{p.tag}</span>
+                  {p.title} <span className={`more__tag more__tag--${p.color}`}>{p.tag}</span>
                 </h3>
                 <p className="more__desc">{p.text}</p>
                 <p className="more__stack">{p.stack}</p>

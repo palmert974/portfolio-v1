@@ -15,6 +15,10 @@
     padding-block: $space-5;
     border-top: 1px solid var(--color-line);
 
+    &:hover .more__thumb {
+      transform: scale(1.03);
+    }
+
     &:last-child {
       border-bottom: 1px solid var(--color-line);
     }
@@ -28,6 +32,7 @@
 
   &__thumb {
     width: 100%;
+    transition: transform 0.2s ease;
     aspect-ratio: 16 / 10;
     object-fit: cover;
     object-position: top;
@@ -41,9 +46,20 @@
   }
 
   &__tag {
-    font: 500 0.8rem $font-body;
-    color: var(--color-muted);
+    --tag: var(--color-primary);
+    display: inline-block;
+    vertical-align: middle;
+    font: 600 0.75rem $font-body;
+    padding: 0.2rem 0.6rem;
     margin-left: $space-2;
+    border-radius: 999px;
+    color: var(--tag);
+    background: color-mix(in srgb, var(--tag) 14%, var(--color-surface));
+
+    &--gold { --tag: #9a6a05; }
+    &--blue { --tag: var(--color-blue); }
+    &--teal { --tag: var(--color-teal); }
+    &--pink { --tag: var(--color-pink); }
   }
 
   &__desc {

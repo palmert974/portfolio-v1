@@ -2,10 +2,10 @@ import AuditDemo from "../AuditDemo/AuditDemo.jsx";
 import "./CaseStudy.scss";
 
 export default function CaseStudy({ study, index }) {
-  const { id, kicker, title, summary, meta, links, note, hero, gallery = [], sections, demo } = study;
+  const { id, color = "gold", tags = [], kicker, title, summary, meta, links, note, hero, gallery = [], sections, demo } = study;
 
   return (
-    <article className="case" id={`case-${id}`} aria-labelledby={`case-${id}-title`}>
+    <article className={`case case--${color}`} id={`case-${id}`} aria-labelledby={`case-${id}-title`}>
       <div className="container">
         <header className="case__header">
           <p className="case__kicker">
@@ -14,6 +14,13 @@ export default function CaseStudy({ study, index }) {
           </p>
           <h3 className="case__title" id={`case-${id}-title`}>{title}</h3>
           <p className="case__summary">{summary}</p>
+          {tags.length > 0 && (
+            <ul className="case__tags" aria-label="Tools used">
+              {tags.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+          )}
 
           <dl className="case__meta">
             {meta.map(([label, value]) => (

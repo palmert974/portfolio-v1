@@ -8,7 +8,7 @@ export default function Hero() {
         <div className="hero__text">
           <p className="hero__hello">Hi, I'm Tamara.</p>
           <h1 className="hero__title" id="hero-title">
-            I build web apps and the data tools behind them.
+            I build <mark className="hero__mark">web apps</mark> and the <mark className="hero__mark hero__mark--pink">data tools</mark> behind them.
           </h1>
           <p className="hero__lead">
             I'm a DevOps Support Analyst at AAA, where I write SQL Server, SSIS, C# and Angular for the club's
@@ -27,6 +27,8 @@ export default function Hero() {
           </div>
         </div>
         <figure className="hero__photo">
+          <span className="hero__shape hero__shape--gold" aria-hidden="true" />
+          <span className="hero__shape hero__shape--green" aria-hidden="true" />
           <img
             src="/assets/headshot-2026.jpg"
             alt="Tamara Palmer smiling in a black top"

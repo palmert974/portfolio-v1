@@ -13,9 +13,19 @@ export default function About() {
         </p>
 
         <div className="about__layout">
+          <div className="about__route">
+          <ul className="route__legend" aria-label="Route colors">
+            <li className="route__key route__key--blue">Support</li>
+            <li className="route__key route__key--pink">Quality</li>
+            <li className="route__key route__key--teal">Learning</li>
+            <li className="route__key route__key--green">Building</li>
+          </ul>
           <ol className="route" aria-label="My path into tech">
             {journey.map((stop, i) => (
-              <li className={`route__stop ${i === journey.length - 1 ? "route__stop--now" : ""}`} key={stop.place}>
+              <li
+                className={`route__stop route__stop--${stop.color} ${i === journey.length - 1 ? "route__stop--now" : ""}`}
+                key={stop.place}
+              >
                 <span className="route__year">{stop.year}</span>
                 <span className="route__dot" aria-hidden="true" />
                 <div className="route__text">
@@ -25,6 +35,7 @@ export default function About() {
               </li>
             ))}
           </ol>
+          </div>
 
           <div className="about__side">
             <Highlights />

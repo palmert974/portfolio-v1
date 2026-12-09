@@ -39,13 +39,13 @@
 
 // Career path drawn like a transit line: year, station dot, stop name.
 .route {
-  --line: var(--color-primary);
   list-style: none;
   margin: 0;
   padding: 0;
   position: relative;
 
   &__stop {
+    --line: var(--color-primary);
     display: grid;
     grid-template-columns: 56px 20px 1fr;
     gap: $space-3;
@@ -73,6 +73,43 @@
     }
   }
 
+  &__stop--gold { --line: var(--color-gold); }
+  &__stop--blue { --line: var(--color-blue); }
+  &__stop--pink { --line: var(--color-pink); }
+  &__stop--teal { --line: var(--color-teal); }
+  &__stop--green { --line: var(--color-primary); }
+
+  // Small legend above the line, like a transit map key.
+  &__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2 $space-4;
+    list-style: none;
+    margin: 0 0 $space-5;
+    padding: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  &__key {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+
+    &::before {
+      content: "";
+      width: 22px;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--key);
+    }
+
+    &--blue { --key: var(--color-blue); }
+    &--pink { --key: var(--color-pink); }
+    &--teal { --key: var(--color-teal); }
+    &--green { --key: var(--color-primary); }
+  }
+
   &__year {
     font-family: $font-display;
     font-weight: 600;
@@ -94,9 +131,9 @@
   }
 
   &__stop--now &__dot {
-    background: var(--color-accent);
-    border-color: var(--color-accent);
-    box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-accent) 25%, transparent);
+    background: var(--color-gold);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-gold) 35%, transparent);
   }
 
   &__place {

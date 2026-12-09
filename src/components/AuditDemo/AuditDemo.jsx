@@ -43,6 +43,16 @@ export default function AuditDemo() {
 
   const selected = profiles.find((p) => p.id === selectedId);
 
+  const totals = useMemo(
+    () => ({
+      active: rows.filter((p) => p.status === "Active").length,
+      inactive: rows.filter((p) => p.status === "Inactive").length,
+      admin: rows.filter((p) => p.keywords.includes("ADM")).length,
+      offices: new Set(rows.map((p) => p.office)).size,
+    }),
+    [rows]
+  );
+
   const changeSort = (key) =>
     setSort((s) => ({ key, dir: s.key === key ? -s.dir : 1 }));
 
@@ -59,11 +69,21 @@ export default function AuditDemo() {
   return (
     <div className="audit" aria-label="Interactive access audit demo">
       <div className="audit__bar">
-        <p className="audit__label">Live demo · made-up data</p>
+        <div>
+          <p className="audit__app">Access Audit</p>
+          <p className="audit__label">Live demo with made-up data. Try the filters.</p>
+        </div>
         <p className="audit__count" aria-live="polite">
           {rows.length} of {profiles.length} profiles
         </p>
       </div>
+
+      <dl className="audit__stats">
+        <div className="audit__stat audit__stat--green"><dt>Active</dt><dd>{totals.active}</dd></div>
+        <div className="audit__stat audit__stat--pink"><dt>Inactive</dt><dd>{totals.inactive}</dd></div>
+        <div className="audit__stat audit__stat--gold"><dt>Admin access</dt><dd>{totals.admin}</dd></div>
+        <div className="audit__stat audit__stat--blue"><dt>Offices</dt><dd>{totals.offices}</dd></div>
+      </dl>
 
       <div className="audit__filters">
         <label className="audit__field audit__field--grow">
@@ -102,12 +122,12 @@ export default function AuditDemo() {
           <button
             key={k.code}
             type="button"
-            className={`audit__chip ${keyword === k.code ? "audit__chip--on" : ""}`}
+            className={`audit__chip audit__chip--${k.code.toLowerCase()} ${keyword === k.code ? "audit__chip--on" : ""}`}
             aria-pressed={keyword === k.code}
             onClick={() => setKeyword((cur) => (cur === k.code ? "" : k.code))}
             title={k.label}
           >
-            {k.code}
+            {k.code} <span className="audit__chip-label">{k.label}</span>
           </button>
         ))}
       </div>
@@ -157,14 +177,19 @@ export default function AuditDemo() {
         <aside className="audit__detail" aria-live="polite">
           {selected ? (
             <>
-              <h5 className="audit__detail-title">{selected.name}</h5>
+              <div className="audit__person">
+                <span className="audit__avatar" aria-hidden="true">
+                  {selected.name.split(" ").map((n) => n[0]).join("")}
+                </span>
+                <h5 className="audit__detail-title">{selected.name}</h5>
+              </div>
               <p className="audit__detail-sub">
                 {selected.id} · {selected.department} · {selected.office}
               </p>
               <h6>Access keywords</h6>
               <ul className="audit__keywords">
                 {selected.keywords.map((k) => (
-                  <li key={k}>
+                  <li key={k} className={`audit__kw audit__chip--${k.toLowerCase()}`}>
                     <strong>{k}</strong> {keywordLabel[k]}
                   </li>
                 ))}

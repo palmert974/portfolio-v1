@@ -2,7 +2,19 @@
 @use "../../styles/mixins" as *;
 
 .case {
+  --case-color: var(--color-gold);
+  --case-tint: var(--tint-gold);
   padding-block: $space-7;
+
+  &--teal {
+    --case-color: var(--color-teal);
+    --case-tint: var(--tint-teal);
+  }
+
+  &--pink {
+    --case-color: var(--color-pink);
+    --case-tint: var(--tint-pink);
+  }
 
   & + & {
     border-top: 1px dashed var(--color-line);
@@ -12,14 +24,46 @@
     padding-block: $space-8;
   }
 
+  // Colored intro panel: each project has its own color.
   &__header {
-    max-width: 760px;
     margin-bottom: $space-6;
+    padding: $space-5;
+    background: var(--case-tint);
+    border-radius: $radius;
+    border-left: 6px solid var(--case-color);
+
+    @include tablet {
+      padding: $space-6 $space-7;
+    }
+
+    > * {
+      max-width: 780px;
+    }
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+    list-style: none;
+    margin: 0 0 $space-5;
+    padding: 0;
+
+    li {
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: var(--color-surface);
+      color: var(--color-ink);
+      border: 1.5px solid var(--case-color);
+    }
   }
 
   &__kicker {
     display: flex;
-    align-items: baseline;
+    align-items: center;
+    font-weight: 600;
     gap: $space-3;
     font-size: 0.95rem;
     color: var(--color-muted);
@@ -27,10 +71,16 @@
   }
 
   &__number {
+    display: inline-grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
     font-family: $font-display;
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: var(--color-accent);
+    font-size: 1rem;
+    font-weight: 700;
+    background: var(--case-color);
+    color: #fff;
   }
 
   &__title {
@@ -49,7 +99,7 @@
     gap: $space-3 $space-6;
     margin: 0 0 $space-5;
     padding-block: $space-4;
-    border-block: 1px solid var(--color-line);
+    border-block: 1px solid color-mix(in srgb, var(--case-color) 35%, transparent);
 
     @include tablet {
       grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -112,6 +162,8 @@
   &__section-title {
     font-size: 1.25rem;
     margin-bottom: $space-2;
+    padding-left: $space-3;
+    border-left: 4px solid var(--case-color);
   }
 
   &__text {
@@ -128,7 +180,7 @@
     }
 
     li::marker {
-      color: var(--color-accent);
+      color: var(--case-color);
     }
   }
 

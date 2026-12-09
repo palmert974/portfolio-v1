@@ -23,7 +23,7 @@
     font-family: $font-display;
     font-style: italic;
     font-size: 1.35rem;
-    color: var(--color-primary);
+    color: var(--color-pink);
     margin-bottom: $space-3;
   }
 
@@ -31,6 +31,17 @@
     font-size: clamp(2.2rem, 5.4vw, 3.6rem);
     margin-bottom: $space-5;
     max-width: 16ch;
+  }
+
+  // Highlighter stroke behind key words.
+  &__mark {
+    color: inherit;
+    background: linear-gradient(transparent 58%, color-mix(in srgb, var(--color-gold) 55%, transparent) 58%, color-mix(in srgb, var(--color-gold) 55%, transparent) 92%, transparent 92%);
+    padding-inline: 0.06em;
+
+    &--pink {
+      background: linear-gradient(transparent 58%, color-mix(in srgb, var(--color-pink) 30%, transparent) 58%, color-mix(in srgb, var(--color-pink) 30%, transparent) 92%, transparent 92%);
+    }
   }
 
   &__lead {
@@ -56,6 +67,8 @@
     margin: 0;
     order: -1;
     max-width: 280px;
+    position: relative;
+    isolation: isolate;
 
     @include tablet {
       order: 0;
@@ -69,6 +82,30 @@
       object-position: center 20%;
       border-radius: $radius;
       box-shadow: var(--shadow);
+    }
+  }
+
+  // Two soft color shapes peeking out behind the photo.
+  &__shape {
+    position: absolute;
+    z-index: -1;
+    border-radius: 42% 58% 55% 45% / 48% 40% 60% 52%;
+
+    &--gold {
+      width: 70%;
+      aspect-ratio: 1;
+      right: -9%;
+      top: -7%;
+      background: var(--color-gold);
+    }
+
+    &--green {
+      width: 55%;
+      aspect-ratio: 1;
+      left: -10%;
+      bottom: 4%;
+      background: var(--tint-green);
+      border: 3px solid var(--color-primary);
     }
   }
 
