@@ -17,6 +17,7 @@ export const caseStudies = [
     id: "audit",
     card: "/assets/audit-card.jpg",
     badge: "Live demo",
+    oneLiner: "Who holds which travel-system access, at a glance. Try it live.",
     teaser: "A read-only screen I built at AAA that shows which travel agents hold which reservation-system access, rebuilt here with made-up data so you can try it.",
     color: "teal",
     tags: ["React", "SCSS", "SQL Server", "C# .NET Web API", "Angular"],
@@ -64,6 +65,7 @@ export const caseStudies = [
     id: "discoverus",
     card: "/assets/discoverus-showcase.jpg",
     badge: "Capstone",
+    oneLiner: "Discover unsigned artists through curated playlists.",
     teaser: "My BrainStation capstone: a full-stack platform for discovering unsigned artists, with curated playlists and a submission flow.",
     color: "pink",
     tags: ["React", "Redux", "Node.js", "Express", "Spotify API", "SASS"],
@@ -104,6 +106,7 @@ export const caseStudies = [
     id: "planted",
     card: "/assets/planted-home.jpg",
     badge: "Client project",
+    oneLiner: "Custom Shopify theme for a Dallas hair studio.",
     teaser: "A custom Shopify theme for a Dallas textured-hair studio, built from a reference layout with the client's own brand.",
     color: "gold",
     tags: ["Shopify Liquid", "Tailwind CSS", "JavaScript", "Swiper", "Cloudflare DNS"],
@@ -193,6 +196,12 @@ export const aaa = {
   note: "Hired full-time in July 2026 after starting as a contract developer through Workforce Opportunity Services.",
   intro:
     "I work on the Travel IT team behind the club's travel booking platform: 72 Jira stories so far across SQL Server, SSIS, C#, Angular, Python and Tableau.",
+  bullets: [
+    "Built an access audit screen end to end: SQL Server, .NET Web API and Angular.",
+    "Fixed fare billing across four stored procedures; 10 of 10 test cases pass.",
+    "Run SSIS reconciliation every 30 minutes with error handling and alerts.",
+    "Ship through change requests with rollback scripts; triage vulnerability findings.",
+  ],
   highlights: [
     ["Access audit screen", "SQL Server tables, five stored procedures, a .NET Web API and Angular screens with CSV export."],
     ["Per-traveler fare billing", "Fixed pricing across four stored procedures so infants and children are billed their own fare. 10 of 10 test cases pass."],

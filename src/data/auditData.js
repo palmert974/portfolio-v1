@@ -52,7 +52,8 @@ function buildProfiles(count) {
 
     return {
       id: `P-${String(1040 + i * 7).padStart(5, "0")}`,
-      name: `${pick(rand, FIRST)} ${pick(rand, LAST)}`,
+      // Spread first and last names evenly so the list reads like a real team.
+      name: `${FIRST[i % FIRST.length]} ${LAST[(i * 7 + Math.floor(i / FIRST.length) * 3 + 3) % LAST.length]}`,
       office: pick(rand, OFFICES),
       department,
       status: active ? "Active" : "Inactive",

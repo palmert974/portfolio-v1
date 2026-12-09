@@ -1,17 +1,21 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { profiles, OFFICES, KEYWORDS } from "../../data/auditData.js";
 import "./AuditDemo.scss";
 
 const COLUMNS = [
-  ["id", "Profile"],
   ["name", "Agent"],
   ["office", "Office"],
   ["department", "Department", true],
   ["status", "Status"],
-  ["lastChange", "Last change", true],
 ];
 
+const NAV = ["Overview", "Profiles", "Offices", "Keywords", "Reports"];
 const keywordLabel = Object.fromEntries(KEYWORDS.map((k) => [k.code, k.label]));
+const AVATAR_COLORS = ["#0f766e", "#4f46e5", "#be185d", "#b45309", "#1d4ed8", "#15803d", "#7c3aed"];
+
+const initials = (name) => name.split(" ").map((n) => n[0]).join("");
+// Color from the name, so neighbors in the list get different colors.
+const avatarColor = (name) => AVATAR_COLORS[[...name].reduce((sum, c) => sum + c.charCodeAt(0), 0) % AVATAR_COLORS.length];
 
 function toCsv(rows) {
   const header = ["Profile", "Agent", "Office", "Department", "Status", "Keywords", "Last change"];
@@ -26,14 +30,12 @@ function toCsv(rows) {
 export default function AuditDemo() {
   const [query, setQuery] = useState("");
   const [office, setOffice] = useState("All");
-  const [status, setStatus] = useState("Active");
+  const [status, setStatus] = useState("All");
   const [keyword, setKeyword] = useState("");
   const [sort, setSort] = useState({ key: "name", dir: 1 });
   const [selectedId, setSelectedId] = useState(null);
 
-  const detailRef = useRef(null);
-
-  // Every filter except status: the summary tiles count across both statuses.
+  // Every filter except status, so the cards and chart count across both statuses.
   const matching = useMemo(() => {
     const q = query.trim().toLowerCase();
     return profiles
@@ -50,28 +52,40 @@ export default function AuditDemo() {
     [matching, status, sort]
   );
 
-  const selected = profiles.find((p) => p.id === selectedId);
-
-  const totals = useMemo(
-    () => ({
-      active: matching.filter((p) => p.status === "Active").length,
-      inactive: matching.filter((p) => p.status === "Inactive").length,
-      admin: matching.filter((p) => p.keywords.includes("ADM")).length,
-      offices: new Set(matching.map((p) => p.office)).size,
-    }),
+  const stats = useMemo(
+    () => [
+      { label: "Active profiles", value: matching.filter((p) => p.status === "Active").length, note: "Can sign in today", tone: "green" },
+      { label: "Inactive", value: matching.filter((p) => p.status === "Inactive").length, note: "Review for removal", tone: "rose" },
+      { label: "Admin access", value: matching.filter((p) => p.keywords.includes("ADM")).length, note: "Highest-risk keyword", tone: "amber" },
+      { label: "Offices", value: new Set(matching.map((p) => p.office)).size, note: "In this view", tone: "indigo" },
+    ],
     [matching]
   );
 
-  // On narrow screens the detail panel sits below the table, so bring it into view.
-  const selectProfile = (id) => {
-    setSelectedId(id);
-    if (window.matchMedia("(max-width: 1199px)").matches) {
-      requestAnimationFrame(() => detailRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }));
-    }
-  };
+  // Profiles per keyword, ignoring the keyword filter itself so the chart stays a full picture.
+  const keywordCounts = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const base = profiles
+      .filter((p) => office === "All" || p.office === office)
+      .filter((p) => status === "All" || p.status === status)
+      .filter((p) => !q || p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q));
+    const max = Math.max(1, ...KEYWORDS.map((k) => base.filter((p) => p.keywords.includes(k.code)).length));
+    return KEYWORDS.map((k) => {
+      const count = base.filter((p) => p.keywords.includes(k.code)).length;
+      return { ...k, count, pct: Math.round((count / max) * 100) };
+    });
+  }, [query, office, status]);
 
-  const changeSort = (key) =>
-    setSort((s) => ({ key, dir: s.key === key ? -s.dir : 1 }));
+  const selected = profiles.find((p) => p.id === selectedId);
+
+  useEffect(() => {
+    if (!selected) return undefined;
+    const onKey = (e) => e.key === "Escape" && setSelectedId(null);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selected]);
+
+  const changeSort = (key) => setSort((s) => ({ key, dir: s.key === key ? -s.dir : 1 }));
 
   const exportCsv = () => {
     const blob = new Blob([toCsv(rows)], { type: "text/csv" });
@@ -84,151 +98,194 @@ export default function AuditDemo() {
   };
 
   return (
-    <div className="audit" aria-label="Interactive access audit demo">
-      <div className="audit__bar">
-        <div>
-          <p className="audit__app">Access Audit</p>
-          <p className="audit__label">Live demo with made-up data. Try the filters.</p>
-        </div>
-        <p className="audit__count" aria-live="polite">
-          {rows.length} of {profiles.length} profiles
+    <div className="app" aria-label="Interactive access audit demo with made-up data">
+      <aside className="app__sidebar" aria-label="Demo navigation">
+        <p className="app__brand">
+          <span className="app__logo" aria-hidden="true">A</span>
+          AccessHub
         </p>
-      </div>
+        <ul className="app__nav">
+          {NAV.map((item) => (
+            <li key={item} className={item === "Profiles" ? "app__nav-item app__nav-item--on" : "app__nav-item"}>
+              {item}
+            </li>
+          ))}
+        </ul>
+        <p className="app__demo-note">Demo with made-up data</p>
+      </aside>
 
-      <dl className="audit__stats">
-        <div className="audit__stat audit__stat--green"><dt>Active</dt><dd>{totals.active}</dd></div>
-        <div className="audit__stat audit__stat--pink"><dt>Inactive</dt><dd>{totals.inactive}</dd></div>
-        <div className="audit__stat audit__stat--gold"><dt>Admin access</dt><dd>{totals.admin}</dd></div>
-        <div className="audit__stat audit__stat--blue"><dt>Offices</dt><dd>{totals.offices}</dd></div>
-      </dl>
-
-      <div className="audit__filters">
-        <label className="audit__field audit__field--grow">
-          <span>Search</span>
-          <input
-            type="search"
-            placeholder="Agent name or profile ID"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-        </label>
-        <label className="audit__field">
-          <span>Office</span>
-          <select value={office} onChange={(e) => setOffice(e.target.value)}>
-            <option>All</option>
-            {OFFICES.map((o) => (
-              <option key={o}>{o}</option>
-            ))}
-          </select>
-        </label>
-        <label className="audit__field">
-          <span>Status</span>
-          <select value={status} onChange={(e) => setStatus(e.target.value)}>
-            <option>All</option>
-            <option>Active</option>
-            <option>Inactive</option>
-          </select>
-        </label>
-        <button className="button button--small audit__export" type="button" onClick={exportCsv} disabled={!rows.length}>
-          Export CSV
-        </button>
-      </div>
-
-      <div className="audit__chips" role="group" aria-label="Filter by access keyword">
-        {KEYWORDS.map((k) => (
-          <button
-            key={k.code}
-            type="button"
-            className={`audit__chip audit__chip--${k.code.toLowerCase()} ${keyword === k.code ? "audit__chip--on" : ""}`}
-            aria-pressed={keyword === k.code}
-            onClick={() => setKeyword((cur) => (cur === k.code ? "" : k.code))}
-            title={k.label}
-          >
-            {k.code} <span className="audit__chip-label">{k.label}</span>
-          </button>
-        ))}
-      </div>
-
-      <div className="audit__layout">
-        <div className="audit__table-wrap">
-          <table className="audit__table">
-            <caption className="visually-hidden">Agent access profiles. Select a row to see details.</caption>
-            <thead>
-              <tr>
-                {COLUMNS.map(([key, label, wideOnly]) => (
-                  <th key={key} scope="col" className={wideOnly ? "audit__wide" : undefined} aria-sort={sort.key === key ? (sort.dir === 1 ? "ascending" : "descending") : "none"}>
-                    <button type="button" className="audit__sort" onClick={() => changeSort(key)}>
-                      {label}
-                      <span aria-hidden="true">{sort.key === key ? (sort.dir === 1 ? " ↑" : " ↓") : ""}</span>
-                    </button>
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((p) => (
-                <tr
-                  key={p.id}
-                  className={p.id === selectedId ? "audit__row audit__row--selected" : "audit__row"}
-                  onClick={() => selectProfile(p.id)}
-                >
-                  <td>
-                    <button
-                      type="button"
-                      className="audit__row-button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        selectProfile(p.id);
-                      }}
-                    >
-                      {p.id}
-                    </button>
-                  </td>
-                  <td>{p.name}</td>
-                  <td>{p.office}</td>
-                  <td className="audit__wide">{p.department}</td>
-                  <td>
-                    <span className={`audit__status audit__status--${p.status.toLowerCase()}`}>{p.status}</span>
-                  </td>
-                  <td className="audit__wide">{p.lastChange}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          {!rows.length && <p className="audit__empty">No profiles match these filters.</p>}
+      <div className="app__main">
+        <div className="app__topbar">
+          <div>
+            <p className="app__crumb">Access audit / Profiles</p>
+            <p className="app__heading">Agent access profiles</p>
+          </div>
+          <div className="app__actions">
+            <label className="app__search">
+              <span className="visually-hidden">Search agents</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <input type="search" placeholder="Search name or ID" value={query} onChange={(e) => setQuery(e.target.value)} />
+            </label>
+            <button className="app__button" type="button" onClick={exportCsv} disabled={!rows.length}>
+              Export CSV
+            </button>
+          </div>
         </div>
 
-        <aside className="audit__detail" aria-live="polite" ref={detailRef}>
-          {selected ? (
-            <>
-              <div className="audit__person">
-                <span className="audit__avatar" aria-hidden="true">
-                  {selected.name.split(" ").map((n) => n[0]).join("")}
-                </span>
-                <p className="audit__detail-title">{selected.name}</p>
+        <ul className="app__stats">
+          {stats.map((s) => (
+            <li key={s.label} className={`app__stat app__stat--${s.tone}`}>
+              <p className="app__stat-label">{s.label}</p>
+              <p className="app__stat-value">{s.value}</p>
+              <p className="app__stat-note">{s.note}</p>
+            </li>
+          ))}
+        </ul>
+
+        <div className="app__panels">
+          <section className="app__card app__chart" aria-label="Profiles by access keyword">
+            <div className="app__card-head">
+              <p className="app__card-title">Access by keyword</p>
+              <p className="app__card-sub">{keyword ? "Click again to clear" : "Click a bar to filter"}</p>
+            </div>
+            <ul className="app__bars">
+              {keywordCounts.map((k) => (
+                <li key={k.code}>
+                  <button
+                    type="button"
+                    className={`app__bar ${keyword === k.code ? "app__bar--on" : ""} ${keyword && keyword !== k.code ? "app__bar--dim" : ""}`}
+                    aria-pressed={keyword === k.code}
+                    onClick={() => setKeyword((cur) => (cur === k.code ? "" : k.code))}
+                  >
+                    <span className="app__bar-label">{k.label}</span>
+                    <span className="app__bar-count">{k.count}</span>
+                    <span className="app__bar-track">
+                      <span className="app__bar-fill" style={{ width: `${k.pct}%` }} />
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="app__card app__table-card" aria-label="Profiles table">
+            <div className="app__card-head app__card-head--table">
+              <div className="app__segmented" role="group" aria-label="Status">
+                {["All", "Active", "Inactive"].map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    className={status === s ? "app__segment app__segment--on" : "app__segment"}
+                    aria-pressed={status === s}
+                    onClick={() => setStatus(s)}
+                  >
+                    {s}
+                  </button>
+                ))}
               </div>
-              <p className="audit__detail-sub">
-                {selected.id} · {selected.department} · {selected.office}
+              <label className="app__select">
+                <span className="visually-hidden">Office</span>
+                <select value={office} onChange={(e) => setOffice(e.target.value)}>
+                  <option value="All">All offices</option>
+                  {OFFICES.map((o) => (
+                    <option key={o}>{o}</option>
+                  ))}
+                </select>
+              </label>
+              <p className="app__count" aria-live="polite">
+                {rows.length} of {profiles.length}
               </p>
-              <p className="audit__detail-label">Access keywords</p>
-              <ul className="audit__keywords">
+            </div>
+
+            <div className="app__table-wrap">
+              <table className="app__table">
+                <caption className="visually-hidden">Agent access profiles. Select an agent to open details.</caption>
+                <thead>
+                  <tr>
+                    {COLUMNS.map(([key, label, wide]) => (
+                      <th
+                        key={key}
+                        scope="col"
+                        className={wide ? "app__wide" : undefined}
+                        aria-sort={sort.key === key ? (sort.dir === 1 ? "ascending" : "descending") : "none"}
+                      >
+                        <button type="button" className="app__sort" onClick={() => changeSort(key)}>
+                          {label}
+                          <span aria-hidden="true">{sort.key === key ? (sort.dir === 1 ? " ↑" : " ↓") : ""}</span>
+                        </button>
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((p) => (
+                    <tr key={p.id} className={p.id === selectedId ? "app__row app__row--on" : "app__row"}>
+                      <td>
+                        <button type="button" className="app__person" onClick={() => setSelectedId(p.id)}>
+                          <span className="app__avatar" style={{ background: avatarColor(p.name) }} aria-hidden="true">
+                            {initials(p.name)}
+                          </span>
+                          <span>
+                            <span className="app__person-name">{p.name}</span>
+                            <span className="app__person-id">{p.id}</span>
+                          </span>
+                        </button>
+                      </td>
+                      <td>{p.office}</td>
+                      <td className="app__wide">{p.department}</td>
+                      <td>
+                        <span className={`app__status app__status--${p.status.toLowerCase()}`}>{p.status}</span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {!rows.length && <p className="app__empty">No profiles match these filters.</p>}
+            </div>
+          </section>
+        </div>
+
+        <aside className={`app__drawer ${selected ? "app__drawer--open" : ""}`} aria-hidden={!selected} aria-live="polite">
+          {selected && (
+            <>
+              <div className="app__drawer-head">
+                <span className="app__avatar app__avatar--lg" style={{ background: avatarColor(selected.name) }} aria-hidden="true">
+                  {initials(selected.name)}
+                </span>
+                <div>
+                  <p className="app__drawer-name">{selected.name}</p>
+                  <p className="app__drawer-sub">
+                    {selected.id} · {selected.department} · {selected.office}
+                  </p>
+                </div>
+                <button type="button" className="app__close" onClick={() => setSelectedId(null)} aria-label="Close details">
+                  ×
+                </button>
+              </div>
+              <p className="app__drawer-label">Access keywords</p>
+              <ul className="app__keywords">
                 {selected.keywords.map((k) => (
-                  <li key={k} className={`audit__kw audit__chip--${k.toLowerCase()}`}>
+                  <li key={k} className={k === "ADM" ? "app__keyword app__keyword--risk" : "app__keyword"}>
                     <strong>{k}</strong> {keywordLabel[k]}
                   </li>
                 ))}
               </ul>
-              <p className="audit__detail-label">Change history</p>
-              <ol className="audit__history">
+              <p className="app__drawer-label">Change history</p>
+              <ol className="app__history">
                 {selected.history.map((h) => (
                   <li key={h.date + h.change}>
-                    <time dateTime={h.date}>{h.date}</time> {h.change}
+                    <span className="app__history-dot" aria-hidden="true" />
+                    <span>
+                      <span className="app__history-change">{h.change}</span>
+                      <time dateTime={h.date}>{h.date}</time>
+                    </span>
                   </li>
                 ))}
               </ol>
             </>
-          ) : (
-            <p className="audit__hint">Select a profile to see its access keywords and change history.</p>
           )}
         </aside>
       </div>

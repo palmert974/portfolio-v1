@@ -24,12 +24,7 @@ export default function Work() {
                   <h3 className="card__title">
                     <a href={`#/work/${study.id}`}>{study.title}</a>
                   </h3>
-                  <p className="card__teaser">{study.teaser}</p>
-                  <ul className="card__tags" aria-label="Tools used">
-                    {study.tags.slice(0, 4).map((t) => (
-                      <li key={t}>{t}</li>
-                    ))}
-                  </ul>
+                  <p className="card__teaser">{study.oneLiner}</p>
                   <div className="card__links">
                     <a className="card__link card__link--primary" href={`#/work/${study.id}`}>
                       {study.demo ? "Try the demo" : "Read the story"} <span aria-hidden="true">→</span>
