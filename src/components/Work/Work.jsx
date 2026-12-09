@@ -5,7 +5,7 @@ export default function Work() {
   return (
     <section className="section work" id="work" aria-labelledby="work-title">
       <div className="container">
-        <h2 className="section__title" id="work-title">Selected work</h2>
+        <h2 className="section__title section__title--accent" id="work-title">Selected work</h2>
         <p className="section__intro">Three projects, each with the problem, what I built and what I'd change next time.</p>
 
         <div className="work__list">

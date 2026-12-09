@@ -8,8 +8,8 @@ $keyword-colors: (
   exc: var(--color-gold),
   rfd: var(--color-pink),
   prf: var(--color-primary),
-  rpt: #7a5af0,
-  adm: #d9541e,
+  rpt: var(--text-violet),
+  adm: var(--text-orange),
 );
 
 .audit {
@@ -99,7 +99,7 @@ $keyword-colors: (
     }
 
     &--pink { --stat: var(--color-pink); }
-    &--gold { --stat: #b07a07; }
+    &--gold { --stat: var(--text-gold); }
     &--blue { --stat: var(--color-blue); }
   }
 
@@ -268,8 +268,8 @@ $keyword-colors: (
     border-radius: 999px;
 
     &--active {
-      background: color-mix(in srgb, #1f9d55 16%, transparent);
-      color: #157a41;
+      background: color-mix(in srgb, var(--text-green) 16%, transparent);
+      color: var(--text-green);
     }
 
     &--inactive {

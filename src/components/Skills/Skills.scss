@@ -34,7 +34,7 @@
 
     &--teal { --lang: var(--color-teal); }
     &--blue { --lang: var(--color-blue); }
-    &--gold { --lang: #b07a07; }
+    &--gold { --lang: var(--text-gold); }
     &--pink { --lang: var(--color-pink); }
     &--green { --lang: var(--color-primary); }
   }

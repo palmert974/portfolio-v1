@@ -243,13 +243,11 @@ export const languages = [
 
 export const stack = [
   ["Front-end", ["React", "Angular", "TypeScript", "SCSS / BEM", "Responsive design", "Accessibility", "Vite"]],
-  ["Back-end", ["C#", ".NET Web API", "ASP.NET WebForms", "ASP.NET Core MVC", "Entity Framework", "Node.js", "Express", "REST APIs"]],
-  ["Data and ETL", ["SQL Server", "T-SQL", "Stored procedures", "SSIS", "Python", "pandas", "Excel", "Data reconciliation", "Query tuning"]],
-  ["Reporting", ["Tableau Desktop", "Tableau Cloud", "Excel", "SharePoint", "draw.io diagrams"]],
-  ["Testing and QA", ["Jasmine / Karma", "Rolled-back SQL test scripts", "UAT", "Regression testing", "Swagger"]],
-  ["DevOps and security", ["Git", "GitHub pull requests", "Change requests", "Job scheduling", "IIS", "Vulnerability scanning", "Secure package management", "Privileged access", "Log monitoring"]],
-  ["Cloud and AI", ["AWS", "Amazon Bedrock", "Vercel", "GitHub Copilot", "Claude Code"]],
-  ["Work tools", ["Jira", "Confluence", "ServiceNow", "Salesforce", "Sabre", "Visual Studio 2022", "VS Code", "SSMS"]],
+  ["Back-end", ["C#", ".NET Web API", "ASP.NET WebForms", "Entity Framework", "Node.js", "Express", "REST APIs"]],
+  ["Data and reporting", ["SQL Server", "Stored procedures", "SSIS", "Python", "pandas", "Query tuning", "Tableau", "Excel"]],
+  ["Testing and delivery", ["Jasmine / Karma", "UAT", "Regression testing", "Swagger", "Git", "GitHub pull requests", "Change requests"]],
+  ["Security", ["Vulnerability scanning", "Secure package management", "Privileged access", "Log monitoring", "Data privacy"]],
+  ["Cloud, AI and tools", ["AWS", "Vercel", "GitHub Copilot", "Claude Code", "Jira", "Confluence", "Visual Studio", "VS Code"]],
 ];
 
 // Analysis and investigation work at AAA, stated with the numbers behind it.

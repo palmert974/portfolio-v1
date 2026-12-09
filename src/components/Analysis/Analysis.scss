@@ -24,11 +24,10 @@
     border-radius: $radius;
     background: var(--color-surface);
     border: 1px solid var(--color-line);
-    border-left: 5px solid var(--card);
 
     &--teal { --card: var(--color-teal); }
     &--pink { --card: var(--color-pink); }
-    &--gold { --card: #b07a07; }
+    &--gold { --card: var(--text-gold); }
     &--blue { --card: var(--color-blue); }
     &--green { --card: var(--color-primary); }
   }

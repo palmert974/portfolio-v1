@@ -9,7 +9,7 @@ export default function Hero() {
         <div className="hero__text">
           <p className="hero__hello">Hi, I'm Tamara.</p>
           <h1 className="hero__title" id="hero-title">
-            I build <mark className="hero__mark">web apps</mark> and the <mark className="hero__mark hero__mark--pink">data tools</mark> behind them.
+            I build <mark className="hero__mark">web apps</mark> and the data tools behind them.
           </h1>
           <p className="hero__lead">
             I'm a developer on AAA's Travel IT team (my official title is DevOps Support Analyst). I write SQL
