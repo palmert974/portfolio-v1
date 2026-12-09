@@ -94,6 +94,19 @@
     margin-bottom: $space-5;
   }
 
+  &__result {
+    margin-bottom: $space-5;
+    padding: $space-3 $space-4;
+    border-radius: $radius-sm;
+    background: var(--color-surface);
+    box-shadow: inset 4px 0 0 var(--case-color);
+
+    strong {
+      color: var(--color-ink);
+      margin-right: $space-2;
+    }
+  }
+
   &__meta {
     display: grid;
     gap: $space-3 $space-6;
@@ -157,6 +170,20 @@
   &__sections {
     display: grid;
     gap: $space-6;
+  }
+
+  // No screenshots beside the text: full width, sections in two columns.
+  &__body--full {
+    @include desktop {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__body--full &__sections {
+    @include tablet {
+      grid-template-columns: 1fr 1fr;
+      gap: $space-6 $space-7;
+    }
   }
 
   &__section-title {

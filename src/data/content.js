@@ -28,6 +28,7 @@ export const caseStudies = [
       ["When", "2026"],
     ],
     links: [],
+    result: "Homepage built and in client review, with no monthly app costs and every section editable by the owner.",
     note: "The store is in private preview before launch. I'm happy to walk through it on a call.",
     hero: { src: "/assets/planted-home.jpg", alt: "Planted Hair Concepts homepage with a consultation hero banner" },
     gallery: [
@@ -75,6 +76,7 @@ export const caseStudies = [
       ["At work", "SQL Server, C# .NET Web API, Angular"],
       ["This demo", "React, SCSS, made-up data"],
     ],
+    result: "In code review at AAA with 128 access profiles loaded and 26+ unit tests passing. The demo below uses made-up data.",
     links: [],
     demo: true,
     sections: [
@@ -116,12 +118,12 @@ export const caseStudies = [
       ["Role", "Solo developer"],
       ["When", "2023"],
     ],
+    result: "Shipped as my BrainStation capstone and still live, with a working Spotify-powered dashboard.",
     links: [
       { label: "Live demo", href: "https://discoverous.vercel.app" },
       { label: "Code", href: "https://github.com/palmert974/CapstoneProject" },
     ],
-    hero: { src: "/assets/discoverus-dashboard.jpg", alt: "DiscoverUs dashboard with artist playlists" },
-    gallery: [{ src: "/assets/discoverus-home.jpg", alt: "DiscoverUs home page hero" }],
+    hero: { src: "/assets/discoverus-showcase.jpg", alt: "DiscoverUs playlist dashboard on desktop and the home screen on a phone" },
     sections: [
       {
         heading: "The problem",
@@ -162,7 +164,7 @@ export const moreProjects = [
     color: "blue",
     text: "Movie review site with secure login, star ratings and owner-only edits.",
     stack: "C#, ASP.NET Core MVC, Entity Framework, MySQL",
-    img: "/assets/cover-therewind.jpg",
+    img: "/assets/thumb-therewind.jpg",
     links: [{ label: "Code", href: "https://github.com/palmert974/the-rewind" }],
   },
   {
@@ -171,7 +173,7 @@ export const moreProjects = [
     color: "teal",
     text: "Extracts music data for five genres, cleans it with pandas and loads it into SQLite.",
     stack: "Python, pandas, SQLite",
-    img: "/assets/cover-itunes-etl.jpg",
+    img: "/assets/thumb-itunes-etl.jpg",
     links: [{ label: "Code", href: "https://github.com/palmert974/itunes-etl-pipeline" }],
   },
   {

@@ -3,6 +3,7 @@
 
 .hero {
   padding-block: $space-7 $space-8;
+  overflow-x: clip; // the decorative shapes must never cause sideways scrolling on phones
 
   @include desktop {
     padding-block: $space-9;
