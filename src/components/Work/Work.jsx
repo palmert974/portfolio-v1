@@ -5,49 +5,46 @@ export default function Work() {
   return (
     <section className="section work" id="work" aria-labelledby="work-title">
       <div className="container">
-        <h2 className="section__title section__title--accent" id="work-title">Selected work</h2>
-        <p className="section__intro">Three projects, each with the problem, what I built and what I'd change next time.</p>
+        <div className="work__head">
+          <h2 className="section__title section__title--accent" id="work-title">Selected work</h2>
+          <p className="section__intro">Three projects I'm proud of. Open one for the full story.</p>
+        </div>
 
-        <div className="work__list">
-          {caseStudies.map((study, i) => {
+        <ul className="work__grid">
+          {caseStudies.map((study) => {
             const live = study.links.find((l) => /live|demo/i.test(l.label));
             return (
-              <article className={`project project--${study.color} ${i % 2 ? "project--flip" : ""}`} key={study.id}>
-                <a className="project__media" href={`#/work/${study.id}`} aria-label={`Read the ${study.title} case study`}>
-                  <img src={study.card} alt="" loading={i === 0 ? "eager" : "lazy"} width="1600" height="1000" />
+              <li className={`card card--${study.color}`} key={study.id}>
+                <a className="card__media" href={`#/work/${study.id}`} tabIndex={-1} aria-hidden="true">
+                  <img src={study.card} alt="" loading="lazy" width="1600" height="1000" />
+                  <span className="card__badge">{study.badge}</span>
                 </a>
-                <div className="project__body">
-                  <p className="project__kicker">{study.kicker}</p>
-                  <h3 className="project__title">
+                <div className="card__body">
+                  <p className="card__kicker">{study.kicker}</p>
+                  <h3 className="card__title">
                     <a href={`#/work/${study.id}`}>{study.title}</a>
                   </h3>
-                  <p className="project__summary">{study.teaser}</p>
-                  {study.result && <p className="project__result">{study.result}</p>}
-                  <ul className="project__tags" aria-label="Tools used">
-                    {study.tags.map((t) => (
+                  <p className="card__teaser">{study.teaser}</p>
+                  <ul className="card__tags" aria-label="Tools used">
+                    {study.tags.slice(0, 4).map((t) => (
                       <li key={t}>{t}</li>
                     ))}
                   </ul>
-                  <div className="project__links">
-                    <a className="button button--primary" href={`#/work/${study.id}`}>
-                      Read case study
+                  <div className="card__links">
+                    <a className="card__link card__link--primary" href={`#/work/${study.id}`}>
+                      {study.demo ? "Try the demo" : "Read the story"} <span aria-hidden="true">→</span>
                     </a>
-                    {study.demo && (
-                      <a className="button" href={`#/work/${study.id}`}>
-                        Try the live demo
-                      </a>
-                    )}
                     {live && (
-                      <a className="button" href={live.href} target="_blank" rel="noreferrer">
-                        {live.label} <span aria-hidden="true">↗</span>
+                      <a className="card__link" href={live.href} target="_blank" rel="noreferrer">
+                        Live site <span aria-hidden="true">↗</span>
                       </a>
                     )}
                   </div>
                 </div>
-              </article>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </div>
     </section>
   );

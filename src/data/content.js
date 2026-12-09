@@ -15,7 +15,8 @@ export const places = ["AAA Auto Club Enterprises", "Amazon", "Verizon", "Visio 
 export const caseStudies = [
   {
     id: "audit",
-    card: "/assets/audit-demo.jpg",
+    card: "/assets/audit-card.jpg",
+    badge: "Live demo",
     teaser: "A read-only screen I built at AAA that shows which travel agents hold which reservation-system access, rebuilt here with made-up data so you can try it.",
     color: "teal",
     tags: ["React", "SCSS", "SQL Server", "C# .NET Web API", "Angular"],
@@ -62,6 +63,7 @@ export const caseStudies = [
   {
     id: "discoverus",
     card: "/assets/discoverus-showcase.jpg",
+    badge: "Capstone",
     teaser: "My BrainStation capstone: a full-stack platform for discovering unsigned artists, with curated playlists and a submission flow.",
     color: "pink",
     tags: ["React", "Redux", "Node.js", "Express", "Spotify API", "SASS"],
@@ -101,6 +103,7 @@ export const caseStudies = [
   {
     id: "planted",
     card: "/assets/planted-home.jpg",
+    badge: "Client project",
     teaser: "A custom Shopify theme for a Dallas textured-hair studio, built from a reference layout with the client's own brand.",
     color: "gold",
     tags: ["Shopify Liquid", "Tailwind CSS", "JavaScript", "Swiper", "Cloudflare DNS"],
@@ -200,11 +203,44 @@ export const aaa = {
   ],
 };
 
+// Earlier roles for the experience timeline. "mark" is the initials badge, "color" its accent.
 export const earlierRoles = [
-  ["Quality Analyst", "Visio Lending", "2022 – 2025", "Reviewed 5,200+ loan files a year at 99.8% accuracy; automated Salesforce and Excel workflows, cutting processing time 35%."],
-  ["Mortgage Underwriter / Analyst", "United Wholesale Mortgage", "2021 – 2022", "Analyzed income, asset and credit data against investor guidelines."],
-  ["Technical Analyst", "Verizon", "2019 – 2020", "Resolved incidents in ServiceNow and Salesforce; onboarded 50+ business clients at 120% of target."],
-  ["Technical Analyst", "Amazon", "2015 – 2019", "Supported 1,000+ clients at a 98% resolution rate and wrote knowledge-base articles."],
+  {
+    role: "Quality Analyst",
+    company: "Visio Lending",
+    when: "2022 – 2025",
+    mark: "VL",
+    color: "pink",
+    text: "Reviewed 5,200+ loan files a year at 99.8% accuracy and automated Salesforce and Excel workflows, cutting processing time 35%.",
+    tags: ["Quality assurance", "Salesforce", "Excel automation", "Mentoring"],
+  },
+  {
+    role: "Mortgage Underwriter / Analyst",
+    company: "United Wholesale Mortgage",
+    when: "2021 – 2022",
+    mark: "UW",
+    color: "blue",
+    text: "Analyzed income, asset and credit data against investor guidelines.",
+    tags: ["Data analysis", "Risk review"],
+  },
+  {
+    role: "Technical Analyst",
+    company: "Verizon",
+    when: "2019 – 2020",
+    mark: "VZ",
+    color: "gold",
+    text: "Resolved incidents in ServiceNow and Salesforce and onboarded 50+ business clients at 120% of target.",
+    tags: ["ServiceNow", "Incident management", "Client onboarding"],
+  },
+  {
+    role: "Technical Analyst",
+    company: "Amazon",
+    when: "2015 – 2019",
+    mark: "AM",
+    color: "teal",
+    text: "Supported 1,000+ clients at a 98% resolution rate and wrote knowledge-base articles.",
+    tags: ["Technical support", "Documentation"],
+  },
 ];
 
 // Stops on the route map in the About section.

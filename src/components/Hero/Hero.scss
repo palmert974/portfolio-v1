@@ -269,21 +269,49 @@
 
 // Short intro just below the first screen.
 .intro {
-  padding-block: $space-8 $space-9;
+  padding-block: $space-8;
 
   &__inner {
     display: grid;
-    gap: $space-6;
-    justify-items: center;
-    text-align: center;
-    max-width: 900px;
+    gap: $space-5 $space-8;
+
+    @include desktop {
+      grid-template-columns: 1.1fr 1fr;
+      align-items: start;
+    }
   }
 
-  &__lead {
+  // Bold one-line statement on the left, short supporting copy on the right.
+  &__statement {
     font-family: $font-display;
-    font-size: clamp(1.3rem, 2.6vw, 1.85rem);
-    line-height: 1.45;
+    font-size: clamp(1.7rem, 3.6vw, 2.6rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
     color: var(--color-ink);
+
+    em {
+      font-style: italic;
+      color: var(--color-primary);
+      background: linear-gradient(transparent 62%, color-mix(in srgb, var(--color-gold) 45%, transparent) 62%);
+    }
+  }
+
+  &__copy {
+    display: grid;
+    gap: $space-3;
+    color: var(--color-muted);
+    font-size: 1.05rem;
+
+    @include desktop {
+      padding-top: $space-2;
+    }
+  }
+
+  &__places {
+    @include desktop {
+      grid-column: 1 / -1;
+    }
   }
 
   &__places-label {
@@ -296,7 +324,6 @@
   &__places-list {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     gap: $space-2;
     list-style: none;
     margin: 0;

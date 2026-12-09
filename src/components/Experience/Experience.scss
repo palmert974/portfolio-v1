@@ -1,152 +1,181 @@
 @use "../../styles/variables" as *;
 @use "../../styles/mixins" as *;
 
-.experience {
-  &__current {
+// One timeline for every role: a colored company badge on the line, a card beside it.
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 23px;
+    top: 24px;
+    bottom: 24px;
+    width: 2px;
+    background: linear-gradient(var(--color-primary), var(--color-line));
+  }
+
+  &__item {
+    --mark: var(--color-primary);
+    position: relative;
     display: grid;
-    gap: $space-5;
-    margin-bottom: $space-8;
-    padding: $space-5;
-    border-radius: $radius;
-    background: var(--color-surface);
-    border: 1px solid var(--color-line);
-    box-shadow: var(--shadow);
+    grid-template-columns: 48px 1fr;
+    gap: $space-4;
+    padding-bottom: $space-5;
 
     @include tablet {
-      grid-template-columns: 240px 1fr;
-      gap: $space-7;
-      padding: $space-6 $space-7;
+      gap: $space-5;
+    }
+
+    &:last-child {
+      padding-bottom: 0;
     }
   }
 
+  &__mark {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: #fff;
+    background: var(--mark);
+    box-shadow: 0 0 0 5px var(--color-bg);
+
+    &--green { --mark: var(--color-primary); }
+    &--pink { --mark: var(--color-pink); }
+    &--blue { --mark: var(--color-blue); }
+    &--gold { --mark: #c48a10; }
+    &--teal { --mark: var(--color-teal); }
+  }
+
+  &__card {
+    padding: $space-4 $space-5;
+    border-radius: $radius;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+      border-color: color-mix(in srgb, var(--color-primary) 40%, var(--color-line));
+      box-shadow: var(--shadow);
+    }
+  }
+
+  &__item--current &__card {
+    padding: $space-5 $space-6;
+    box-shadow: var(--shadow);
+    border-top: 4px solid var(--color-primary);
+  }
+
+  &__top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: $space-1 $space-4;
+    margin-bottom: $space-2;
+  }
+
   &__role {
-    font-size: 1.5rem;
+    font-size: 1.25rem;
+  }
+
+  &__item--current &__role {
+    font-size: 1.55rem;
   }
 
   &__company {
     font-weight: 600;
-    margin-top: $space-1;
+    color: var(--color-muted);
   }
 
   &__when {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    font-size: 0.9rem;
+    font-weight: 600;
     color: var(--color-muted);
-    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
   }
 
-  &__intro {
-    font-size: 1.1rem;
-    margin-bottom: $space-2;
+  &__now {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  &__text {
+    color: var(--color-muted);
+    margin-bottom: $space-3;
   }
 
   &__note {
+    font-size: 0.9rem;
     color: var(--color-muted);
-    font-size: 0.95rem;
-    margin-bottom: $space-6;
+    font-style: italic;
+    margin-bottom: $space-5;
+  }
+
+  &__highlights {
+    display: grid;
+    gap: $space-3;
+    list-style: none;
+    margin: 0 0 $space-5;
+    padding: 0;
+
+    @include tablet {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include desktop {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    li {
+      display: grid;
+      gap: $space-1;
+      padding: $space-3 $space-4;
+      border-radius: $radius-sm;
+      background: var(--tint-green);
+    }
+
+    strong {
+      font-size: 0.95rem;
+    }
+
+    span {
+      font-size: 0.85rem;
+      color: var(--color-muted);
+    }
   }
 
   &__tags {
     display: flex;
     flex-wrap: wrap;
-    gap: $space-2;
+    gap: $space-1 $space-2;
     list-style: none;
-    margin: 0 0 $space-6;
+    margin: 0;
     padding: 0;
 
     li {
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       font-weight: 600;
-      padding: 0.25rem 0.65rem;
+      padding: 0.2rem 0.6rem;
       border-radius: 999px;
-      background: var(--tint-teal);
-      color: var(--text-teal);
-    }
-  }
-
-  &__highlights {
-    display: grid;
-    gap: $space-5;
-    margin: 0;
-
-    @include tablet {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-
-  &__highlight {
-
-    dt {
-      font-weight: 600;
-    }
-
-    dd {
-      margin: $space-1 0 0;
-      color: var(--color-muted);
-      font-size: 0.95rem;
-    }
-  }
-
-  &__earlier-title {
-    font-size: 1.35rem;
-    margin-bottom: $space-4;
-  }
-
-  // Vertical timeline: a line with a dot for each role.
-  &__earlier {
-    list-style: none;
-    margin: 0;
-    padding: 0 0 0 $space-6;
-    position: relative;
-
-    &::before {
-      content: "";
-      position: absolute;
-      left: 7px;
-      top: 8px;
-      bottom: 8px;
-      width: 2px;
-      background: var(--color-line);
-    }
-  }
-
-  &__earlier-item {
-    position: relative;
-    display: grid;
-    gap: $space-1;
-    padding-block: $space-4;
-
-    &::before {
-      content: "";
-      position: absolute;
-      left: calc(-1 * #{$space-6} + 1px);
-      top: calc(#{$space-4} + 6px);
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
       background: var(--color-bg);
-      border: 3px solid var(--color-teal);
+      border: 1px solid var(--color-line);
     }
-
-    @include tablet {
-      grid-template-columns: 200px 1fr;
-      gap: $space-6;
-    }
-  }
-
-  &__earlier-when {
-    color: var(--color-muted);
-    font-variant-numeric: tabular-nums;
-  }
-
-  &__earlier-role {
-    font-weight: 600;
-
-    span {
-      font-weight: 400;
-    }
-  }
-
-  &__earlier-text {
-    color: var(--color-muted);
-    font-size: 0.95rem;
   }
 }

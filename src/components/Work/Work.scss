@@ -1,119 +1,138 @@
 @use "../../styles/variables" as *;
 @use "../../styles/mixins" as *;
 
-.work__list {
-  display: grid;
-  gap: $space-8;
+.work {
+  &__grid {
+    display: grid;
+    gap: $space-5;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    @include tablet {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include desktop {
+      grid-template-columns: repeat(3, 1fr);
+      gap: $space-6;
+    }
+  }
 }
 
-// One featured project: big screenshot beside a short pitch. Alternates sides on desktop.
-.project {
-  --project: var(--color-gold);
-  --project-tint: var(--tint-gold);
-  display: grid;
-  gap: $space-5;
-  align-items: center;
+// Project card: picture on top, short pitch below. Each project has its own color.
+.card {
+  --card: var(--color-gold);
+  --card-tint: var(--tint-gold);
+  display: flex;
+  flex-direction: column;
+  border-radius: calc(#{$radius} + 4px);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(29, 43, 36, 0.14);
+  }
 
   &--teal {
-    --project: var(--color-teal);
-    --project-tint: var(--tint-teal);
+    --card: var(--color-teal);
+    --card-tint: var(--tint-teal);
   }
 
   &--pink {
-    --project: var(--color-pink);
-    --project-tint: var(--tint-pink);
-  }
-
-  @include desktop {
-    grid-template-columns: 1.25fr 1fr;
-    gap: $space-8;
-
-    &--flip {
-      grid-template-columns: 1fr 1.25fr;
-
-      .project__media {
-        order: 2;
-      }
-    }
+    --card: var(--color-pink);
+    --card-tint: var(--tint-pink);
   }
 
   &__media {
+    position: relative;
     display: block;
-    padding: $space-4;
-    border-radius: calc(#{$radius} + 6px);
-    background: var(--project-tint);
-
-    @include tablet {
-      padding: $space-5;
-    }
+    padding: $space-4 $space-4 0;
+    background: var(--card-tint);
+    overflow: hidden;
 
     img {
       width: 100%;
       aspect-ratio: 16 / 10;
       object-fit: cover;
       object-position: top;
-      border-radius: $radius;
-      box-shadow: var(--shadow);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border-radius: $radius-sm $radius-sm 0 0;
+      box-shadow: 0 -2px 18px rgba(29, 43, 36, 0.12);
+      transition: transform 0.4s ease;
     }
+  }
 
-    &:hover img,
-    &:focus-visible img {
-      transform: translateY(-6px) scale(1.01);
-      box-shadow: 0 18px 40px rgba(29, 43, 36, 0.18);
-    }
+  &:hover &__media img {
+    transform: scale(1.04);
+  }
+
+  &__badge {
+    position: absolute;
+    top: $space-3;
+    left: $space-3;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    box-shadow: 0 2px 8px rgba(29, 43, 36, 0.12);
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: $space-5;
   }
 
   &__kicker {
-    font-size: 0.9rem;
+    font-size: 0.8rem;
     font-weight: 600;
     color: var(--color-muted);
-    margin-bottom: $space-2;
+    margin-bottom: $space-1;
   }
 
   &__title {
-    font-size: clamp(1.7rem, 3.5vw, 2.3rem);
-    margin-bottom: $space-3;
+    font-size: 1.5rem;
+    margin-bottom: $space-2;
 
     a {
       color: var(--color-ink);
       text-decoration: none;
-      background: linear-gradient(var(--project), var(--project)) 0 100% / 0 3px no-repeat;
-      transition: background-size 0.25s ease;
 
       &:hover {
-        background-size: 100% 3px;
+        color: var(--color-ink);
+        text-decoration: underline;
+        text-decoration-color: var(--card);
+        text-decoration-thickness: 3px;
       }
     }
   }
 
-  &__summary {
+  &__teaser {
     color: var(--color-muted);
-    font-size: 1.05rem;
-    margin-bottom: $space-4;
-  }
-
-  &__result {
     font-size: 0.95rem;
-    padding-left: $space-3;
-    border-left: 3px solid var(--project);
     margin-bottom: $space-4;
   }
 
   &__tags {
     display: flex;
     flex-wrap: wrap;
-    gap: $space-2;
+    gap: $space-1 $space-2;
     list-style: none;
     margin: 0 0 $space-5;
     padding: 0;
 
     li {
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       font-weight: 600;
-      padding: 0.25rem 0.65rem;
+      padding: 0.2rem 0.6rem;
       border-radius: 999px;
-      background: var(--project-tint);
+      background: var(--card-tint);
       color: var(--color-ink);
     }
   }
@@ -121,6 +140,23 @@
   &__links {
     display: flex;
     flex-wrap: wrap;
-    gap: $space-3;
+    gap: $space-4;
+    margin-top: auto;
+    padding-top: $space-4;
+    border-top: 1px solid var(--color-line);
+  }
+
+  &__link {
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+
+    &--primary {
+      color: var(--color-ink);
+    }
+
+    &:hover {
+      text-decoration: underline;
+    }
   }
 }

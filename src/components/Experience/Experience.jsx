@@ -6,42 +6,57 @@ export default function Experience() {
     <section className="section experience" id="experience" aria-labelledby="experience-title">
       <div className="container">
         <h2 className="section__title" id="experience-title">Experience</h2>
+        <p className="section__intro">From support and quality roles into software, most recent first.</p>
 
-        <div className="experience__current">
-          <div className="experience__heading">
-            <h3 className="experience__role">{aaa.title}</h3>
-            <p className="experience__company">{aaa.company}</p>
-            <p className="experience__when">{aaa.when}</p>
-          </div>
-          <div>
-            <p className="experience__intro">{aaa.intro}</p>
-            <p className="experience__note">{aaa.note}</p>
-            <ul className="experience__tags" aria-label="Tools used at AAA">
-              {aaa.tags.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-            <dl className="experience__highlights">
-              {aaa.highlights.map(([title, text]) => (
-                <div className="experience__highlight" key={title}>
-                  <dt>{title}</dt>
-                  <dd>{text}</dd>
+        <ol className="timeline">
+          <li className="timeline__item timeline__item--current">
+            <span className="timeline__mark timeline__mark--green" aria-hidden="true">AAA</span>
+            <div className="timeline__card">
+              <div className="timeline__top">
+                <div>
+                  <h3 className="timeline__role">{aaa.title}</h3>
+                  <p className="timeline__company">{aaa.company}</p>
                 </div>
-              ))}
-            </dl>
-          </div>
-        </div>
-
-        <h3 className="experience__earlier-title">Before tech</h3>
-        <ol className="experience__earlier">
-          {earlierRoles.map(([role, company, when, text]) => (
-            <li className="experience__earlier-item" key={company}>
-              <p className="experience__earlier-when">{when}</p>
-              <div>
-                <p className="experience__earlier-role">
-                  {role}, <span>{company}</span>
+                <p className="timeline__when">
+                  {aaa.when}
+                  <span className="timeline__now">Now</span>
                 </p>
-                <p className="experience__earlier-text">{text}</p>
+              </div>
+              <p className="timeline__text">{aaa.intro}</p>
+              <p className="timeline__note">{aaa.note}</p>
+              <ul className="timeline__highlights">
+                {aaa.highlights.map(([title, text]) => (
+                  <li key={title}>
+                    <strong>{title}</strong>
+                    <span>{text}</span>
+                  </li>
+                ))}
+              </ul>
+              <ul className="timeline__tags" aria-label="Tools used at AAA">
+                {aaa.tags.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            </div>
+          </li>
+
+          {earlierRoles.map((job) => (
+            <li className="timeline__item" key={job.company}>
+              <span className={`timeline__mark timeline__mark--${job.color}`} aria-hidden="true">{job.mark}</span>
+              <div className="timeline__card">
+                <div className="timeline__top">
+                  <div>
+                    <h3 className="timeline__role">{job.role}</h3>
+                    <p className="timeline__company">{job.company}</p>
+                  </div>
+                  <p className="timeline__when">{job.when}</p>
+                </div>
+                <p className="timeline__text">{job.text}</p>
+                <ul className="timeline__tags" aria-label={`Skills used at ${job.company}`}>
+                  {job.tags.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
               </div>
             </li>
           ))}

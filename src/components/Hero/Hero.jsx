@@ -89,12 +89,19 @@ export default function Hero() {
 
       <section className="intro" id="intro" aria-label="About me in brief">
         <div className="intro__inner container">
-          <p className="intro__lead">
-            I'm a developer on AAA's Travel IT team (my official title is DevOps Support Analyst), writing SQL
-            Server, SSIS, C# and Angular for the club's travel booking platform. Before I wrote code, I spent about
-            ten years in support and quality roles at Amazon, Verizon and two mortgage lenders, checking other
-            people's work. It made me the person on the team who tests the edge cases.
+          <p className="intro__statement">
+            Ten years of checking other people's work made me the developer who <em>tests the edge cases</em>.
           </p>
+          <div className="intro__copy">
+            <p>
+              Today I'm on AAA's Travel IT team (official title: DevOps Support Analyst), writing SQL Server, SSIS,
+              C# and Angular for the club's travel booking platform.
+            </p>
+            <p>
+              Before that I worked in support and quality at Amazon, Verizon and two mortgage lenders, then learned
+              to code at BrainStation and Northeastern.
+            </p>
+          </div>
           <div className="intro__places">
             <p className="intro__places-label">Where I've worked and studied</p>
             <ul className="intro__places-list">
