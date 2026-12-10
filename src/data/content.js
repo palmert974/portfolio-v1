@@ -200,9 +200,15 @@ export const aaa = {
   note: "Hired full-time in July 2026 after starting as a contract developer through Workforce Opportunity Services.",
   intro:
     "I work on the Travel IT team behind the club's travel booking platform: 72 Jira stories so far across SQL Server, SSIS, C#, Angular, Python and Tableau.",
+  stats: [
+    { figure: "16,800", label: "bookings reconciled across 3 systems", color: "teal" },
+    { figure: "379", label: "commission errors traced to 4 root causes", color: "pink" },
+    { figure: "49%", label: "faster report after a query rewrite", color: "gold" },
+    { figure: "10 / 10", label: "test cases pass on a fare billing fix", color: "blue" },
+  ],
   bullets: [
     "Built an access audit screen end to end: SQL Server, .NET Web API and Angular.",
-    "Fixed fare billing across four stored procedures; 10 of 10 test cases pass.",
+    "Fixed per-traveler fare billing across four stored procedures.",
     "Run SSIS reconciliation every 30 minutes with error handling and alerts.",
     "Ship through change requests with rollback scripts; triage vulnerability findings.",
   ],
@@ -327,16 +333,6 @@ export const skillTiles = [
   { name: "AWS", group: "security", icon: null, use: "Team chatbot account" },
   { name: "GitHub Copilot", group: "security", icon: null, use: "First drafts, then my review" },
   { name: "Claude Code", group: "security", icon: null, use: "Tests, docs, checks" },
-];
-
-// Analysis and investigation work at AAA, stated with the numbers behind it.
-export const analysis = [
-  { figure: "16,800", title: "Booking reconciliation", color: "teal", text: "Compared airline bookings across the reservation system, the booking platform and accounting, then sorted about 16,800 records into reconciled, portal-only and missing." },
-  { figure: "379", title: "Commission root cause", color: "pink", text: "Followed a 19-step query trail across eight stored procedures and found four separate causes behind 379 orphan commission records." },
-  { figure: "49%", title: "Report performance", color: "gold", text: "Timed a 16-minute report row by row, found a function running once per row, ruled out index changes and partnered on a rewrite that cut the runtime 49% in testing." },
-  { figure: "22,871", title: "Data validation", color: "blue", text: "Checked every cancelled airline booking after a system migration and confirmed the data was flowing correctly, so no fix was needed." },
-  { figure: "269 of 407", title: "Impact sizing", color: "green", text: "Measured how many commissions an office merge routed to the wrong branch so the business could size the fix before any code changed." },
-  { figure: "0 rows lost", title: "Tableau reporting", color: "teal", text: "Built and updated Tableau reports and rebuilt a data source with a bad join, proving the fix with row counts before publishing." },
 ];
 
 export const recognition = [

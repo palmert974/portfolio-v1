@@ -135,6 +135,50 @@
     margin-bottom: $space-3;
   }
 
+  // Four result numbers on the current job: 2 x 2 on phones, one row on wider screens.
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $space-3;
+    list-style: none;
+    margin: 0 0 $space-5;
+    padding: 0;
+    max-width: 760px;
+
+    @include tablet {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  &__stat {
+    --stat-bg: var(--tint-teal);
+    --stat-fg: var(--text-teal);
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+    padding: $space-3 $space-4;
+    border-radius: 14px;
+    background: var(--stat-bg);
+
+    &--pink { --stat-bg: var(--tint-pink); --stat-fg: var(--text-pink); }
+    &--gold { --stat-bg: var(--tint-gold); --stat-fg: var(--text-gold); }
+    &--blue { --stat-bg: var(--tint-blue); --stat-fg: var(--text-blue); }
+  }
+
+  &__figure {
+    font-family: $font-display;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--stat-fg);
+  }
+
+  &__label {
+    font-size: 0.8rem;
+    line-height: 1.35;
+    color: var(--color-ink);
+  }
+
   &__bullets {
     margin: 0 0 $space-4;
     padding-left: 1.1rem;

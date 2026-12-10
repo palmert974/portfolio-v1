@@ -9,6 +9,7 @@ const jobs = [
     mark: "AAA",
     color: "green",
     text: aaa.note,
+    stats: aaa.stats,
     bullets: aaa.bullets,
     tags: aaa.tags,
     current: true,
@@ -38,6 +39,16 @@ export default function Experience() {
                   {job.role} <span className="timeline__at">· {job.company}</span>
                 </h3>
                 <p className="timeline__text">{job.text}</p>
+                {job.stats && (
+                  <ul className="timeline__stats" aria-label="Results at AAA">
+                    {job.stats.map((s) => (
+                      <li className={`timeline__stat timeline__stat--${s.color}`} key={s.label}>
+                        <span className="timeline__figure">{s.figure}</span>
+                        <span className="timeline__label">{s.label}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 {job.bullets && (
                   <ul className="timeline__bullets">
                     {job.bullets.map((b) => (

@@ -4,7 +4,6 @@ import Work from "./components/Work/Work.jsx";
 import CaseStudyPage from "./components/CaseStudy/CaseStudyPage.jsx";
 import MoreProjects from "./components/MoreProjects/MoreProjects.jsx";
 import Experience from "./components/Experience/Experience.jsx";
-import Analysis from "./components/Analysis/Analysis.jsx";
 import Skills from "./components/Skills/Skills.jsx";
 import About from "./components/About/About.jsx";
 import Contact from "./components/Contact/Contact.jsx";
@@ -39,7 +38,6 @@ export default function App() {
             <Work />
             <MoreProjects />
             <Experience />
-            <Analysis />
             <Skills />
             <About />
             <Contact />
