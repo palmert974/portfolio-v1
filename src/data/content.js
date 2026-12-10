@@ -15,7 +15,7 @@ export const places = ["AAA Auto Club Enterprises", "Amazon", "Verizon", "Visio 
 export const caseStudies = [
   {
     id: "audit",
-    card: "/assets/audit-card.jpg",
+    card: "/assets/card-audit.webp",
     badge: "Live demo",
     oneLiner: "Who holds which travel-system access, at a glance. Try it live.",
     teaser: "A read-only screen I built at AAA that shows which travel agents hold which reservation-system access, rebuilt here with made-up data so you can try it.",
@@ -63,7 +63,7 @@ export const caseStudies = [
   },
   {
     id: "discoverus",
-    card: "/assets/discoverus-showcase.jpg",
+    card: "/assets/card-discoverus.webp",
     badge: "Capstone",
     oneLiner: "Discover unsigned artists through curated playlists.",
     teaser: "My BrainStation capstone: a full-stack platform for discovering unsigned artists, with curated playlists and a submission flow.",
@@ -82,7 +82,11 @@ export const caseStudies = [
       { label: "Live demo", href: "https://discoverous.vercel.app" },
       { label: "Code", href: "https://github.com/palmert974/CapstoneProject" },
     ],
-    hero: { src: "/assets/discoverus-showcase.jpg", alt: "DiscoverUs playlist dashboard on desktop and the home screen on a phone" },
+    hero: { src: "/assets/card-discoverus.webp", alt: "DiscoverUs home page on desktop and phone" },
+    gallery: [
+      { src: "/assets/discoverus-browse.jpg", alt: "Browse page with benefits and artist grid" },
+      { src: "/assets/discoverus-dashboard.jpg", alt: "Listener dashboard with profile header" },
+    ],
     sections: [
       {
         heading: "The problem",
@@ -104,7 +108,7 @@ export const caseStudies = [
   },
   {
     id: "planted",
-    card: "/assets/planted-home.jpg",
+    card: "/assets/card-planted.webp",
     badge: "Client project",
     oneLiner: "Custom Shopify theme for a Dallas hair studio.",
     teaser: "A custom Shopify theme for a Dallas textured-hair studio, built from a reference layout with the client's own brand.",
@@ -121,7 +125,7 @@ export const caseStudies = [
     links: [],
     result: "Homepage built and in client review, with no monthly app costs and every section editable by the owner.",
     note: "The store is in private preview before launch. I'm happy to walk through it on a call.",
-    hero: { src: "/assets/planted-home.jpg", alt: "Planted Hair Concepts homepage with a consultation hero banner" },
+    hero: { src: "/assets/card-planted.webp", alt: "Planted Hair Concepts homepage on desktop and phone" },
     gallery: [
       { src: "/assets/planted-instagram.jpg", alt: "Services banner and Instagram feed section" },
       { src: "/assets/planted-about.jpg", alt: "Our Story page with the founder introduction" },
@@ -162,7 +166,7 @@ export const moreProjects = [
     color: "gold",
     text: "Music guessing game built in 48 hours with a partner on the iTunes Search API.",
     stack: "React, React Router, SCSS",
-    img: "/assets/cover-sonicwave.jpg",
+    img: "/assets/thumb-sonicwave.webp",
     links: [
       { label: "Live", href: "https://sonicwave-delta.vercel.app" },
       { label: "Code", href: "https://github.com/palmert974/SonicWave" },
@@ -174,7 +178,7 @@ export const moreProjects = [
     color: "blue",
     text: "Movie review site with secure login, star ratings and owner-only edits.",
     stack: "C#, ASP.NET Core MVC, Entity Framework, MySQL",
-    img: "/assets/thumb-therewind.jpg",
+    img: "/assets/thumb-therewind.webp",
     links: [{ label: "Code", href: "https://github.com/palmert974/the-rewind" }],
   },
   {
@@ -183,7 +187,7 @@ export const moreProjects = [
     color: "teal",
     text: "Extracts music data for five genres, cleans it with pandas and loads it into SQLite.",
     stack: "Python, pandas, SQLite",
-    img: "/assets/thumb-itunes-etl.jpg",
+    img: "/assets/thumb-itunes-etl.webp",
     links: [{ label: "Code", href: "https://github.com/palmert974/itunes-etl-pipeline" }],
   },
 ];

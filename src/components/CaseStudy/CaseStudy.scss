@@ -126,15 +126,14 @@
 
   &__hero {
     margin: 0 0 $space-7;
+    padding: $space-4;
+    border-radius: $radius;
+    background: var(--case-tint);
 
     img {
       width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      object-position: top;
-      border-radius: $radius;
-      border: 1px solid var(--color-line);
-      box-shadow: var(--shadow);
+      aspect-ratio: 16 / 10;
+      object-fit: contain;
     }
   }
 
